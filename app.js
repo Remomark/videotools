@@ -1056,7 +1056,9 @@
     }
 
     if (el.previewModal) el.previewModal.style.display = 'flex';
-    initIcons();
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
   }
 
   function downloadResultFile() {

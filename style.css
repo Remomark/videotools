@@ -4501,3 +4501,51 @@ input[type="number"]::-webkit-inner-spin-button:hover {
   }
 }
 
+
+/* ============================================================
+   ADSENSE IN-MODAL BANNER VISIBILITY POLISH
+   ============================================================ */
+
+.adsense-modal-slot {
+  display: block !important;
+  width: 100% !important;
+  margin: 0.75rem 0 !important;
+  clear: both;
+}
+
+.ad-demo-placeholder-modal {
+  background: #F8FAFC !important;
+  border: 1.5px dashed #CBD5E1 !important;
+  border-radius: var(--radius-md) !important;
+  padding: 14px 20px !important;
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  font-size: 0.85rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+.ad-demo-placeholder-modal svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: var(--primary) !important;
+  flex-shrink: 0;
+}
+
+.ad-demo-placeholder-modal strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.ad-demo-placeholder-modal span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
