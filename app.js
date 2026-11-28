@@ -147,6 +147,19 @@
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}.${ms}`;
   }
 
+  
+  function parseTimeString(str) {
+    if (!str) return 0;
+    str = str.trim();
+    if (str.includes(':')) {
+      const parts = str.split(':');
+      const mins = parseFloat(parts[0]) || 0;
+      const secs = parseFloat(parts[1]) || 0;
+      return mins * 60 + secs;
+    }
+    return parseFloat(str) || 0;
+  }
+
   function formatClock(seconds) {
     const hrs = Math.floor(seconds / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
@@ -687,6 +700,10 @@
           recorder.onerror = reject;
 
           recorder.start(100);
+          try {
+            // Accelerate playback up to 2x for faster canvas capture if supported
+            video.playbackRate = 2.0;
+          } catch(e) {}
           await video.play();
 
           function drawFrame() {
@@ -1189,6 +1206,61 @@
         updateTrimDurationDisplay();
       });
     }
+
+    
+    // Real-time custom manual timestamp typing
+    if (el.trimStartTime) {
+      el.trimStartTime.removeAttribute('readonly');
+      el.trimStartTime.addEventListener('change', () => {
+        let sec = parseTimeString(el.trimStartTime.value);
+        sec = Math.max(0, Math.min(sec, state.videoDuration || 100));
+        if (el.trimSliderEnd && sec > parseFloat(el.trimSliderEnd.value)) {
+          sec = parseFloat(el.trimSliderEnd.value);
+        }
+        if (el.trimSliderStart) el.trimSliderStart.value = sec;
+        el.trimStartTime.value = formatTime(sec);
+        if (el.mainVideoPlayer) el.mainVideoPlayer.currentTime = sec;
+        updateTrimDurationDisplay();
+      });
+    }
+
+    if (el.trimEndTime) {
+      el.trimEndTime.removeAttribute('readonly');
+      el.trimEndTime.addEventListener('change', () => {
+        let sec = parseTimeString(el.trimEndTime.value);
+        sec = Math.max(0, Math.min(sec, state.videoDuration || 100));
+        if (el.trimSliderStart && sec < parseFloat(el.trimSliderStart.value)) {
+          sec = parseFloat(el.trimSliderStart.value);
+        }
+        if (el.trimSliderEnd) el.trimSliderEnd.value = sec;
+        el.trimEndTime.value = formatTime(sec);
+        if (el.mainVideoPlayer) el.mainVideoPlayer.currentTime = sec;
+        updateTrimDurationDisplay();
+      });
+    }
+
+    // Step fine-tuning adjustment buttons (-1s, -0.1s, +0.1s, +1s)
+    document.querySelectorAll('.btn-step').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        const delta = parseFloat(btn.getAttribute('data-delta')) || 0;
+        if (target === 'start' && el.trimSliderStart) {
+          let cur = parseFloat(el.trimSliderStart.value) + delta;
+          cur = Math.max(0, Math.min(cur, parseFloat(el.trimSliderEnd ? el.trimSliderEnd.value : state.videoDuration)));
+          el.trimSliderStart.value = cur;
+          if (el.trimStartTime) el.trimStartTime.value = formatTime(cur);
+          if (el.mainVideoPlayer) el.mainVideoPlayer.currentTime = cur;
+          updateTrimDurationDisplay();
+        } else if (target === 'end' && el.trimSliderEnd) {
+          let cur = parseFloat(el.trimSliderEnd.value) + delta;
+          cur = Math.min(state.videoDuration, Math.max(cur, parseFloat(el.trimSliderStart ? el.trimSliderStart.value : 0)));
+          el.trimSliderEnd.value = cur;
+          if (el.trimEndTime) el.trimEndTime.value = formatTime(cur);
+          if (el.mainVideoPlayer) el.mainVideoPlayer.currentTime = cur;
+          updateTrimDurationDisplay();
+        }
+      });
+    });
 
     // Tool Action Buttons
     if (el.btnStartCompress) el.btnStartCompress.addEventListener('click', processCompress);
