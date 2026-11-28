@@ -3496,10 +3496,7 @@ html, body {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: var(--radius-md);
   padding: 1rem 1.5rem;
-  max-width: 1000px;
-  width: 100%;
-  margin: 2.5rem auto;
-  box-sizing: border-box;
+  margin: 2rem 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
