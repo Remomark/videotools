@@ -146,14 +146,21 @@ body {
 }
 
 .nav-link {
-  color: var(--text-muted);
+  color: #1e293b;
   text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 0.45rem 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.5rem 0.8rem;
   border-radius: var(--radius-sm);
-  transition: all 0.2s;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.nav-link:hover {
+  color: var(--active-module-color, var(--primary));
+  background: var(--active-module-light, var(--primary-light));
+  transform: translateY(-1px);
 }
 
 .nav-link:hover, .nav-link.active {
