@@ -3602,12 +3602,12 @@ body[data-active-module="audio"] {
   --active-module-light: #F5F3FF;
 }
 
-/* 4. GIF: Violet (Animation / Creative highlights) */
+/* 4. GIF: Plum / Mauve Violet (Animation / Creative highlights matching user swatch) */
 body[data-active-module="gif"] {
-  --active-module-color: #7C3AED;
-  --active-module-hover: #6D28D9;
-  --active-module-shadow: rgba(124, 58, 237, 0.28);
-  --active-module-light: #F5F3FF;
+  --active-module-color: #A84877;
+  --active-module-hover: #933866;
+  --active-module-shadow: rgba(168, 72, 119, 0.28);
+  --active-module-light: #FDF2F7;
 }
 
 /* 5. RECORDER: Crimson Red (Live broadcast / screen capture) */
@@ -3622,7 +3622,7 @@ body[data-active-module="recorder"] {
 .tool-tab[data-tab="compress"] { --tab-color: #10B981; }
 .tool-tab[data-tab="trim"] { --tab-color: #F97316; }
 .tool-tab[data-tab="audio"] { --tab-color: #8B5CF6; }
-.tool-tab[data-tab="gif"] { --tab-color: #7C3AED; }
+.tool-tab[data-tab="gif"] { --tab-color: #A84877; }
 .tool-tab[data-tab="recorder"] { --tab-color: #EF4444; }
 
 .tool-tab {
