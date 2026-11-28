@@ -1220,10 +1220,27 @@
     }
   }
 
+  
+  // Interactive FAQ Accordion Listener
+  function initAccordion() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-question');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          faqItems.forEach(other => { if (other !== item) other.classList.remove('open'); });
+          item.classList.toggle('open', !isOpen);
+        });
+      }
+    });
+  }
+
   // --- Boot Initialization ---
   document.addEventListener('DOMContentLoaded', () => {
     initIcons();
     initEvents();
+    initAccordion();
     handleInitialHash();
     window.addEventListener('hashchange', handleInitialHash);
   });
