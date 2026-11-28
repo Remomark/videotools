@@ -43,6 +43,7 @@
   -->
 </head>
 <body>
+    <!-- Site Header -->
   <header class="navbar site-header">
     <div class="nav-container header-inner">
       <a href="index.html" class="brand" aria-label="QuickVideo Tool Homepage">
@@ -54,18 +55,39 @@
           <span class="brand-badge">⚡ 100% Client-Side</span>
         </div>
       </a>
+
+      <!-- Centered Navigation Menu -->
       <nav class="main-nav" aria-label="Main Navigation">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Video Studio</a></li>
-          <li><a href="compress-video.html" class="nav-link">Compress</a></li>
-          <li><a href="trim-cut-video.html" class="nav-link">Trim</a></li>
-          <li><a href="video-to-mp3.html" class="nav-link">Audio</a></li>
-          <li><a href="video-to-gif.html" class="nav-link">GIF</a></li>
-          <li><a href="screen-recorder.html" class="nav-link">Recorder</a></li>
+        <ul class="nav-menu" id="navMenu">
+          <li class="mobile-nav-badges">
+            <span class="shield-badge" title="No videos are uploaded to any server">
+              <i data-lucide="shield-check"></i> 100% Private
+            </span>
+            <span class="latency-badge">
+              <i data-lucide="zap"></i> Instant Speed
+            </span>
+          </li>
+          <li><a href="compress-video.html" class="nav-link">Compress Video</a></li>
+          <li><a href="trim-cut-video.html" class="nav-link">Trim & Cut</a></li>
+          <li><a href="video-to-mp3.html" class="nav-link">Video to Audio</a></li>
+          <li><a href="video-to-gif.html" class="nav-link">Video to GIF</a></li>
+          <li><a href="screen-recorder.html" class="nav-link">Screen Recorder</a></li>
+          <li><a href="index.html#guidelines" class="nav-link">Guidelines</a></li>
+          <li><a href="index.html#features" class="nav-link">Features</a></li>
+          <li><a href="index.html#faq" class="nav-link">FAQs</a></li>
         </ul>
       </nav>
+
       <div class="header-right-action">
-        <a href="index.html" class="btn btn-primary btn-sm"><i data-lucide="zap"></i> Open Studio</a>
+        <div class="nav-badges">
+          <span class="shield-badge" title="No videos are uploaded to any server">
+            <i data-lucide="shield-check"></i> 100% Private
+          </span>
+          <span class="latency-badge">
+            <i data-lucide="zap"></i> Zero Latency
+          </span>
+        </div>
+        <button id="mobileMenuBtn" class="btn-mobile-menu" aria-label="Toggle Navigation Menu">☰</button>
       </div>
     </div>
   </header>
@@ -181,5 +203,6 @@
   <script>
     if (window.lucide) window.lucide.createIcons();
   </script>
+  <script src="app.js?v=2.0"></script>
 </body>
 </html>
