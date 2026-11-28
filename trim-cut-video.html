@@ -538,9 +538,27 @@
           <!-- Live Interactive Preview Column -->
           <div class="preview-panel">
             <div class="preview-header">
-              <h3 class="preview-title"><i data-lucide="monitor-play"></i> Video Studio Canvas</h3>
-              <div class="preview-meta-pill">
-                <span id="metaDuration">--:--</span> • <span id="metaDimensions">-- × --</span>
+              <div class="preview-title-wrap">
+                <div class="preview-title-icon">
+                  <i data-lucide="monitor-play"></i>
+                </div>
+                <div class="preview-title-text">
+                  <h3>Live Studio Canvas</h3>
+                  <span>Real-time local GPU preview</span>
+                </div>
+              </div>
+              <div class="preview-badges-row">
+                <span class="studio-status-chip" id="studioStatusChip">
+                  <span class="status-dot"></span>
+                  <span id="studioStatusText">Awaiting Video</span>
+                </span>
+                <span class="studio-meta-badge" id="studioMetaBadge">
+                  <i data-lucide="clock"></i>
+                  <span id="metaDuration">00:00</span>
+                  <span class="meta-divider">•</span>
+                  <i data-lucide="maximize-2"></i>
+                  <span id="metaDimensions">Original Ratio</span>
+                </span>
               </div>
             </div>
 

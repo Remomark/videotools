@@ -238,6 +238,10 @@
 
     // Update banner
     if (el.uploadedFileNameDisplay) el.uploadedFileNameDisplay.textContent = file.name;
+    const chip = document.getElementById('studioStatusChip');
+    const chipTxt = document.getElementById('studioStatusText');
+    if (chip) chip.classList.add('ready');
+    if (chipTxt) chipTxt.textContent = 'Active Video';
     if (el.uploadedFileBanner) el.uploadedFileBanner.style.display = 'flex';
     if (el.videoPreviewEmpty) el.videoPreviewEmpty.style.display = 'none';
     if (el.mainVideoPlayer) {
