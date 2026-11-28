@@ -121,7 +121,7 @@
   }
   </script>
 </head>
-<body data-active-tab="compress">
+<body data-active-tab="compress" data-active-module="compress">
 
   <!-- Site Header -->
   <header class="navbar site-header">
@@ -327,20 +327,24 @@
 
                 <div class="range-slider-group" style="margin-top: 1.25rem;">
                   <div class="range-labels">
-                    <span>Start Position: <strong id="trimStartTimeDisplay">00:00.0</strong></span>
-                    <button type="button" class="btn btn-sm btn-outline" id="btnSetStartCurrent" style="padding: 2px 8px; font-size: 0.75rem;">Set Current Frame</button>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span>Start Position:</span>
+                      <input type="text" id="trimStartTime" class="form-input form-input-sm" value="00:00.0" readonly>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline" id="btnSetStartCurrent"><i data-lucide="crosshair" style="width:12px;height:12px;display:inline-block;vertical-align:middle;margin-right:2px;"></i> Set Current Frame</button>
                   </div>
                   <input type="range" id="trimSliderStart" class="form-range" min="0" max="100" step="0.1" value="0">
-                  <input type="text" id="trimStartTime" class="form-input form-input-sm" value="00:00.0" readonly style="margin-top: 4px;">
                 </div>
 
                 <div class="range-slider-group" style="margin-top: 1rem;">
                   <div class="range-labels">
-                    <span>End Position: <strong id="trimEndTimeDisplay">00:00.0</strong></span>
-                    <button type="button" class="btn btn-sm btn-outline" id="btnSetEndCurrent" style="padding: 2px 8px; font-size: 0.75rem;">Set Current Frame</button>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span>End Position:</span>
+                      <input type="text" id="trimEndTime" class="form-input form-input-sm" value="00:00.0" readonly>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline" id="btnSetEndCurrent"><i data-lucide="crosshair" style="width:12px;height:12px;display:inline-block;vertical-align:middle;margin-right:2px;"></i> Set Current Frame</button>
                   </div>
                   <input type="range" id="trimSliderEnd" class="form-range" min="0" max="100" step="0.1" value="100">
-                  <input type="text" id="trimEndTime" class="form-input form-input-sm" value="00:00.0" readonly style="margin-top: 4px;">
                 </div>
 
                 <div class="alert alert-info" id="trimDurationDisplay" style="margin-top: 1rem; font-size: 0.85rem;">
@@ -690,7 +694,7 @@
           &copy; 2026 <strong>QuickVideoTool</strong>. All rights reserved. Client-side video processing architecture.
         </div>
         <div>
-          <span>100% Private • Instant Browser Speed • Zero Server Latency</span>
+          <span>100% Client-Side Engine • Instant Speed • Made in India 🇮🇳</span>
         </div>
       </div>
     </div>

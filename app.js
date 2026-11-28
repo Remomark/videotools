@@ -181,6 +181,8 @@
   // --- Tab Switching Logic ---
   function switchTab(tabId) {
     state.currentTab = tabId;
+    document.body.setAttribute('data-active-module', tabId);
+    document.body.setAttribute('data-active-tab', tabId);
     el.toolTabs.forEach(tab => {
       const isTarget = tab.getAttribute('data-tab') === tabId;
       tab.classList.toggle('active', isTarget);

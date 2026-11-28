@@ -3559,3 +3559,264 @@ html, body {
     flex-direction: column;
   }
 }
+
+/* ============================================================
+   5 DISTINCT MODULE THEMES & PROFESSIONAL UI POLISH
+   ============================================================ */
+
+:root {
+  --active-module-color: #0284C7;
+  --active-module-hover: #0369A1;
+  --active-module-shadow: rgba(2, 132, 199, 0.25);
+  --active-module-light: #E0F2FE;
+}
+
+/* 1. COMPRESS: Emerald Green (Size reduction / efficiency) */
+body[data-active-module="compress"] {
+  --active-module-color: #10B981;
+  --active-module-hover: #059669;
+  --active-module-shadow: rgba(16, 185, 129, 0.28);
+  --active-module-light: #ECFDF5;
+}
+
+/* 2. TRIM: Electric Amber / Orange (Cutting / Precision tools) */
+body[data-active-module="trim"] {
+  --active-module-color: #F97316;
+  --active-module-hover: #EA580C;
+  --active-module-shadow: rgba(249, 115, 22, 0.28);
+  --active-module-light: #FFF7ED;
+}
+
+/* 3. AUDIO: Violet Purple (Music / Audio waveform vibe) */
+body[data-active-module="audio"] {
+  --active-module-color: #8B5CF6;
+  --active-module-hover: #7C3AED;
+  --active-module-shadow: rgba(139, 92, 246, 0.28);
+  --active-module-light: #F5F3FF;
+}
+
+/* 4. GIF: Magenta Rose / Pink (Animation / Creative highlights) */
+body[data-active-module="gif"] {
+  --active-module-color: #EC4899;
+  --active-module-hover: #DB2777;
+  --active-module-shadow: rgba(236, 72, 153, 0.28);
+  --active-module-light: #FDF2F8;
+}
+
+/* 5. RECORDER: Crimson Red (Live broadcast / screen capture) */
+body[data-active-module="recorder"] {
+  --active-module-color: #EF4444;
+  --active-module-hover: #DC2626;
+  --active-module-shadow: rgba(239, 68, 68, 0.28);
+  --active-module-light: #FEF2F2;
+}
+
+/* Distinct Tool Tab Individual Accent Colors */
+.tool-tab[data-tab="compress"] { --tab-color: #10B981; }
+.tool-tab[data-tab="trim"] { --tab-color: #F97316; }
+.tool-tab[data-tab="audio"] { --tab-color: #8B5CF6; }
+.tool-tab[data-tab="gif"] { --tab-color: #EC4899; }
+.tool-tab[data-tab="recorder"] { --tab-color: #EF4444; }
+
+.tool-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.35rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+}
+
+.tool-tab svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s;
+  color: var(--tab-color);
+}
+
+.tool-tab:hover {
+  color: var(--text-main);
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+.tool-tab.active {
+  background: var(--tab-color, var(--primary)) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15) !important;
+  border-color: transparent !important;
+}
+
+.tool-tab.active svg {
+  color: #fff !important;
+  transform: scale(1.1);
+}
+
+.tool-tab.active .tab-label strong,
+.tool-tab.active .tab-label span {
+  color: #ffffff !important;
+}
+
+/* Dynamic Primary Submit Button Colors per Module */
+.btn-primary {
+  background: var(--active-module-color, var(--primary)) !important;
+  border-color: var(--active-module-color, var(--primary)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px var(--active-module-shadow, rgba(0, 119, 194, 0.25)) !important;
+  transition: all 0.2s ease !important;
+}
+
+.btn-primary:hover {
+  background: var(--active-module-hover, var(--primary-hover)) !important;
+  border-color: var(--active-module-hover, var(--primary-hover)) !important;
+  box-shadow: 0 6px 20px var(--active-module-shadow, rgba(0, 119, 194, 0.35)) !important;
+  transform: translateY(-1px);
+}
+
+/* Uploaded File Banner Accent Matching */
+.uploaded-file-banner {
+  background: var(--active-module-light, #F0F9FF);
+  border: 1.5px solid var(--active-module-color, #0284C7);
+}
+
+.uploaded-file-icon,
+.file-status-tag {
+  background: var(--active-module-color, #0284C7) !important;
+}
+
+/* Preset Chips Active State */
+.preset-chip.active {
+  background: var(--active-module-light, var(--primary-light)) !important;
+  border-color: var(--active-module-color, var(--primary)) !important;
+  color: var(--active-module-color, var(--primary)) !important;
+}
+
+/* ============================================================
+   PROFESSIONAL SLIDER & CONTROLS UI POLISH
+   ============================================================ */
+
+.range-slider-group {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-top: 0.85rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.range-slider-group:hover,
+.range-slider-group:focus-within {
+  border-color: var(--active-module-color, var(--primary));
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 0.65rem;
+}
+
+.range-labels strong {
+  font-family: var(--font-mono);
+  color: var(--active-module-color, var(--primary));
+  font-weight: 700;
+}
+
+/* Modern Pill-Shaped "Set Current Frame" Button */
+.range-labels .btn {
+  background: #F1F5F9;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.range-labels .btn:hover {
+  background: var(--active-module-light, #EBF5FF);
+  border-color: var(--active-module-color, var(--primary));
+  color: var(--active-module-color, var(--primary));
+}
+
+/* Custom Sleek Range Track & Thumb */
+.form-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  outline: none;
+  margin: 0.5rem 0;
+  cursor: pointer;
+}
+
+.form-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--active-module-color, #F97316);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 4px 12px var(--active-module-shadow, rgba(0, 0, 0, 0.3));
+}
+
+.form-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--active-module-color, #F97316);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* Modern Timestamp Input Box */
+.form-input-sm {
+  width: auto !important;
+  display: inline-block !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  color: var(--text-main) !important;
+  background: #F8FAFC !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 4px 10px !important;
+  text-align: center !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Cut Duration Info Alert */
+.alert-info#trimDurationDisplay {
+  background: var(--active-module-light, #FFF7ED) !important;
+  border: 1px solid var(--active-module-color, #F97316) !important;
+  color: var(--text-main) !important;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+}
+
