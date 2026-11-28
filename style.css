@@ -4325,3 +4325,71 @@ input[type="number"]::-webkit-inner-spin-button:hover {
   font-weight: 300;
 }
 
+
+/* ============================================================
+   GUIDELINES TABLE & SPECIFICATIONS SECTION
+   ============================================================ */
+
+.guidelines-section {
+  max-width: 1000px;
+  margin: 4.5rem auto 0 auto;
+  border-top: 1px solid var(--border-color);
+  padding-top: 3.5rem;
+}
+
+.guidelines-table-wrapper {
+  overflow-x: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-top: 1.75rem;
+}
+
+.guidelines-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.guidelines-table th {
+  background: #F8FAFC;
+  padding: 1.1rem 1.35rem;
+  font-weight: 800;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+}
+
+.guidelines-table td {
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-muted);
+}
+
+.guidelines-table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+.badge-kb {
+  display: inline-block;
+  background: var(--active-module-light, var(--primary-light));
+  border: 1px solid #BFDBFE;
+  color: var(--active-module-color, var(--primary));
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+#guidelines,
+#features,
+#faq,
+.guidelines-section,
+.value-props-section,
+.faq-section {
+  scroll-margin-top: 85px;
+}
+

@@ -159,6 +159,7 @@
           <li><a href="video-to-mp3.html" class="nav-link">Video to Audio</a></li>
           <li><a href="video-to-gif.html" class="nav-link">Video to GIF</a></li>
           <li><a href="screen-recorder.html" class="nav-link">Screen Recorder</a></li>
+          <li><a href="#guidelines" class="nav-link">Guidelines</a></li>
           <li><a href="#features" class="nav-link">Features</a></li>
           <li><a href="#faq" class="nav-link">FAQs</a></li>
         </ul>
@@ -584,21 +585,6 @@
         </div> <!-- End of studio-grid -->
 
       </section>
-
-      <!-- Detailed SEO Content & Guides Section -->
-      
-      <section class="seo-content-section" id="gif-guide">
-        <div class="seo-card">
-          <h2 class="seo-card-title"><i data-lucide="sparkles"></i> Create Lightweight, High-Quality GIFs in Browser</h2>
-          <p class="seo-card-intro">
-            Animated GIFs are essential for developer documentation, GitHub pull requests, social media reactions, and blog posts. Our tool gives you precise control over dimensions and frame rates so your GIFs look crisp while loading fast.
-          </p>
-        </div>
-      </section>
-
-
-      <!-- FAQ Section -->
-      
       <!-- Sister Suite Cross-Promotion Banner (Passes Domain Authority & User Cross-Flow) -->
       <div class="sister-site-banner">
         <div class="sister-site-content">
@@ -609,25 +595,149 @@
             <div class="sister-site-title">Need to Resize or Compress Images & PDFs?</div>
             <div class="sister-site-subtitle">Try our sister studio <strong>QuickImg Tool</strong> — 100% Client-Side 20KB/50KB image compressor, background changer & PDF maker.</div>
           </div>
+      <!-- SECTION: Video & Media Submission Guidelines -->
+      <section class="guidelines-section" id="guidelines">
+        <div class="section-header">
+          <h2>Official Messaging, Portal & Social Video Specifications</h2>
+          <p>Standard official video file size limits, aspect ratios, and format requirements.</p>
         </div>
-        <a href="https://quickimgtool.com" target="_blank" rel="noopener" class="btn-sister-site">
-          <span>Open QuickImg Tool</span>
-          <i data-lucide="external-link"></i>
-        </a>
-      </div>
 
-      <section class="seo-content-section" id="faq">
-        <div class="seo-card">
-          <h2 class="seo-card-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
-          <div class="faq-list">
+        <div class="guidelines-table-wrapper">
+          <table class="guidelines-table">
+            <thead>
+              <tr>
+                <th>Platform / Portal</th>
+                <th>Recommended Dimensions</th>
+                <th>File Size Limit</th>
+                <th>Optimal Codec & Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>WhatsApp Messenger</strong></td>
+                <td>1280 × 720 px (HD 720p)</td>
+                <td><span class="badge-kb">Under 16 MB</span></td>
+                <td>H.264 Video + AAC Audio, MP4</td>
+              </tr>
+              <tr>
+                <td><strong>Discord (Free Tier)</strong></td>
+                <td>1920 × 1080 px / 720p</td>
+                <td><span class="badge-kb">Under 25 MB</span></td>
+                <td>MP4 or WebM (VP9)</td>
+              </tr>
+              <tr>
+                <td><strong>Email (Gmail / Outlook / Yahoo)</strong></td>
+                <td>1280 × 720 px / 480p SD</td>
+                <td><span class="badge-kb">Under 20 MB – 25 MB</span></td>
+                <td>H.264 FastStart MP4</td>
+              </tr>
+              <tr>
+                <td><strong>Instagram Reels & Stories</strong></td>
+                <td>1080 × 1920 px (9:16 Vertical)</td>
+                <td><span class="badge-kb">Up to 4 GB (Max 90s)</span></td>
+                <td>MP4 (30 FPS, 3500 kbps)</td>
+              </tr>
+              <tr>
+                <td><strong>TikTok & YouTube Shorts</strong></td>
+                <td>1080 × 1920 px (9:16 Vertical)</td>
+                <td><span class="badge-kb">Under 500 MB</span></td>
+                <td>H.264 / HEVC MP4 (60 FPS)</td>
+              </tr>
+              <tr>
+                <td><strong>Govt / Portal Video KYC & Exams</strong></td>
+                <td>640 × 480 px to 1280 × 720 px</td>
+                <td><span class="badge-kb">10 MB – 50 MB</span></td>
+                <td>Standard MP4 / WebM with Audio</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-            <div class="faq-item">
-              <h3 class="faq-question">How do I convert an MP4 video to GIF?</h3>
-              <p class="faq-answer">Switch to the Video to GIF tab, upload your MP4 file, set the start time and duration, choose width and FPS, and click 'Generate High-Quality GIF'.</p>
+      <!-- SECTION: Comprehensive User Guide & Algorithm Insights -->
+      <section class="content-guide-section" id="guide">
+        <div class="content-guide-card">
+          <h2 class="guide-title">Complete Guide: How to Create Animated GIFs from Video</h2>
+          <p class="guide-subtitle">Palette quantization, frame rate balancing, and social loop standards.</p>
+
+          <h3 class="guide-h3"><i data-lucide="cpu"></i> Adaptive Color Quantization & Temporal Sampling</h3>
+          <p class="guide-text">
+            When processing video files for online messaging, government exam portals, or high-definition social broadcasting, balancing visual clarity with file weight is essential. QuickVideo Tool operates natively in your browser leveraging WebAssembly (FFmpeg Wasm) and HTML5 Canvas engines to optimize bitrates without server upload delay.
+          </p>
+
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-box-title"><i data-lucide="check-circle-2"></i> Adaptive Color Palette</div>
+              <div class="spec-box-text">Quantizes video RGB frames into an optimized 256-color palette to preserve sharp highlights and gradients while minimizing GIF byte size.</div>
             </div>
-            <div class="faq-item">
-              <h3 class="faq-question">What is the best frame rate for a GIF?</h3>
-              <p class="faq-answer">10 to 15 FPS provides an ideal balance between smooth motion and compact file size for Discord and messaging apps.</p>
+            <div class="spec-box">
+              <div class="spec-box-title"><i data-lucide="check-circle-2"></i> Customizable FPS & Sizing</div>
+              <div class="spec-box-text">Fine-tune frame rates (8 to 15 FPS) and width presets (240px to 600px) tailored for Discord stickers, GitHub PRs, and memes.</div>
+            </div>
+          </div>
+
+          <h3 class="guide-h3"><i data-lucide="list-ordered"></i> Step-by-Step Instructions</h3>
+          <ol class="guide-step-list">
+            <li><strong>Select Video:</strong> Pick the video containing the scene you want to convert to GIF.</li><li><strong>Set Timing:</strong> Choose start time and GIF duration (typically 2 to 5 seconds for optimal loop).</li><li><strong>Pick FPS & Width:</strong> Select 10 FPS and 360px width for standard web sharing.</li><li><strong>Generate GIF:</strong> Click 'Generate High-Quality GIF' to render and download your animated GIF.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- SECTION: Why Choose Instant In-Browser Processing (Matching QuickImgTool) -->
+      <section class="value-props-section" id="features">
+        <div class="section-header">
+          <h2>Why Choose Instant In-Browser Processing?</h2>
+          <p>No waiting in server queues. Highest privacy. Free forever.</p>
+        </div>
+
+        <div class="value-props-grid">
+          <div class="value-card">
+            <div class="value-card-icon"><i data-lucide="shield-check"></i></div>
+            <h3>100% Privacy Protection</h3>
+            <p>Your video files, audio tracks, and screen recordings never leave your device. Perfect for sensitive documents, family clips, and private meetings.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-card-icon"><i data-lucide="zap"></i></div>
+            <h3>Lightning Fast Speed</h3>
+            <p>All operations execute locally using modern WebAssembly (Wasm) and HTML5 Canvas engines. Changes reflect in real time without upload wait.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-card-icon"><i data-lucide="file-check"></i></div>
+            <h3>WhatsApp & Portal Ready</h3>
+            <p>Need under 16MB for WhatsApp, 25MB for Discord, or 20MB for email? Our presets hit your exact target limits without guesswork.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-card-icon"><i data-lucide="wifi-off"></i></div>
+            <h3>Works 100% Offline</h3>
+            <p>Once loaded in your browser, you can disconnect your internet and continue trimming, compressing, and extracting audio seamlessly.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Interactive Accordion FAQs (Schema.org Aligned) -->
+      <section class="faq-section" id="faq">
+        <div class="section-header">
+          <h2>Frequently Asked Questions — Video to GIF Converter</h2>
+          <p>Common questions, expert troubleshooting, and optimization tips.</p>
+        </div>
+        <div class="faq-accordion-container">
+          
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How do I convert an MP4 video to GIF?</span>
+              <span class="faq-icon"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-answer">
+              <p>Switch to the Video to GIF tab, upload your MP4 file, set the start time and duration, choose width and FPS, and click 'Generate High-Quality GIF'.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>What is the best frame rate for a GIF?</span>
+              <span class="faq-icon"><i data-lucide="chevron-down"></i></span>
+            </button>
+            <div class="faq-answer">
+              <p>10 to 15 FPS provides an ideal balance between smooth motion and compact file size for Discord and messaging apps.</p>
             </div>
           </div>
         </div>
