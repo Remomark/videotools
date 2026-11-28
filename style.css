@@ -95,12 +95,17 @@ body {
   width: 42px;
   height: 42px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #0077C2 0%, #0284C7 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  flex-shrink: 0;
   box-shadow: 0 4px 12px rgba(0, 119, 194, 0.25);
+  overflow: hidden;
+}
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .brand-icon svg {

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient: Deep Oceanic Sapphire to Electric Cyan -->
+    <linearGradient id="qvBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#034694" />
+      <stop offset="50%" stop-color="#0077C2" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <!-- Studio Camera Lens Gradient -->
+    <linearGradient id="qvLensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0077C2" />
+      <stop offset="100%" stop-color="#0369a1" />
+    </linearGradient>
+
+    <!-- Glass Reflection Gradient -->
+    <linearGradient id="qvGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
+    </linearGradient>
+
+    <filter id="qvShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#022a5e" flood-opacity="0.45" />
+    </filter>
+
+    <filter id="lensGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#38bdf8" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Squircle App Badge -->
+  <rect x="32" y="32" width="448" height="448" rx="108" fill="url(#qvBgGrad)" filter="url(#qvShadow)" />
+  <rect x="34" y="34" width="444" height="444" rx="106" fill="none" stroke="rgba(255, 255, 255, 0.28)" stroke-width="4" />
+
+  <!-- Studio Video Camera Housing (Main Body) -->
+  <rect x="84" y="146" width="236" height="220" rx="52" fill="#ffffff" />
+
+  <!-- Camera Projection Lens Cone (Right Side) -->
+  <path d="M328 206 L414 148 C424 141 436 148 436 160 L436 352 C436 364 424 371 414 364 L328 306 Z" fill="#ffffff" />
+
+  <!-- Outer Camera Lens Ring (Deep Inset) -->
+  <circle cx="202" cy="256" r="72" fill="url(#qvLensGrad)" />
+  <circle cx="202" cy="256" r="72" fill="none" stroke="rgba(255, 255, 255, 0.4)" stroke-width="4" />
+
+  <!-- Inner Iris Ring -->
+  <circle cx="202" cy="256" r="54" fill="#0c4a6e" />
+
+  <!-- Glowing Play Action Symbol (Centered in Lens) -->
+  <path d="M188 224 C188 220 193 217 197 220 L234 249 C238 252 238 258 234 261 L197 290 C193 293 188 290 188 286 Z" fill="#38bdf8" filter="url(#lensGlow)" />
+
+  <!-- Top Studio Recording Tally Light (Red/Ruby LED) -->
+  <circle cx="134" cy="186" r="10" fill="#ef4444" stroke="#ffffff" stroke-width="2.5" />
+  <circle cx="132" cy="184" r="3" fill="#ffffff" />
+
+  <!-- Smart Speed Sparks / Stars (Top Right Badge Corner - Signifying Smart Video Tool) -->
+  <path d="M376 76 C376 88 382 94 394 94 C382 94 376 100 376 112 C376 100 370 94 358 94 C370 94 376 88 376 76 Z" fill="#facc15" />
+  <circle cx="418" cy="118" r="5" fill="#ffffff" fill-opacity="0.8" />
+
+  <!-- Top Glass Highlight Sheen -->
+  <path d="M34 140 C34 78 78 34 140 34 L372 34 C434 34 478 78 478 140 L478 170 L34 240 Z" fill="url(#qvGlass)" pointer-events="none" />
+</svg>
