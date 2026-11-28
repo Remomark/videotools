@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickVideo Tool — Free 5-in-1 Video Suite, Compressor, Cutter, Video to MP3, GIF Maker & Screen Recorder</title>
+  <meta name="title" content="QuickVideo Tool — Free 5-in-1 Video Suite, Compressor, Cutter, Video to MP3, GIF Maker & Screen Recorder">
+  <meta name="description" content="Ultimate 100% private in-browser video studio: Compress MP4 for WhatsApp & Discord, trim clips without watermark, convert video to MP3/WAV, create animated GIFs, and record screen with audio. Works instantly with zero server uploads.">
+  <meta name="keywords" content="compress video online, reduce video file size, trim video online free, video cutter without watermark, extract audio from video, video to mp3 converter, mp4 to gif high quality, screen recorder with audio, client-side video editor, ffmpeg wasm">
+  <meta name="author" content="QuickVideoTool">
+  <meta name="copyright" content="Copyright 2026 QuickVideoTool. All rights reserved.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://quickvideotool.com/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://quickvideotool.com/">
+  <meta property="og:title" content="QuickVideo Tool — Free 5-in-1 Video Suite, Compressor, Cutter, Video to MP3, GIF Maker & Screen Recorder">
+  <meta property="og:description" content="Ultimate 100% private in-browser video studio: Compress MP4 for WhatsApp & Discord, trim clips without watermark, convert video to MP3/WAV, create animated GIFs, and record screen with audio. Works instantly with zero server uploads.">
+  <meta property="og:image" content="https://quickvideotool.com/assets/og-video.png">
+
+  <!-- Twitter Card -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://quickvideotool.com/">
+  <meta property="twitter:title" content="QuickVideo Tool — Free 5-in-1 Video Suite, Compressor, Cutter, Video to MP3, GIF Maker & Screen Recorder">
+  <meta property="twitter:description" content="Ultimate 100% private in-browser video studio: Compress MP4 for WhatsApp & Discord, trim clips without watermark, convert video to MP3/WAV, create animated GIFs, and record screen with audio. Works instantly with zero server uploads.">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon-48x48.png">
+  <meta name="theme-color" content="#0077C2">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=2.0">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Client-Side Video Processing Libraries -->
+  <script src="vendor/ffmpeg.min.js"></script>
+  <script src="vendor/gifshot.min.js"></script>
+
+  <!-- Google AdSense Official Script with Auto Ads (Uncomment with Publisher ID)
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+    crossorigin="anonymous"
+    data-overlays="bottom"
+    data-ad-channel="quickvideotool_main"></script>
+  -->
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://quickvideotool.com/#website",
+        "name": "QuickVideo Tool — 5-in-1 Dedicated Video Suite",
+        "url": "https://quickvideotool.com/",
+        "description": "Ultimate 100% private in-browser video studio: Compress MP4 for WhatsApp & Discord, trim clips without watermark, convert video to MP3/WAV, create animated GIFs, and record screen with audio. Works instantly with zero server uploads."
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://quickvideotool.com/#webapp",
+        "name": "QuickVideo Tool — Free 5-in-1 Video Suite, Compressor, Cutter, Video to MP3, GIF Maker & Screen Recorder",
+        "url": "https://quickvideotool.com/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Ultimate 100% private in-browser video studio: Compress MP4 for WhatsApp & Discord, trim clips without watermark, convert video to MP3/WAV, create animated GIFs, and record screen with audio. Works instantly with zero server uploads."
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://quickvideotool.com/#faq",
+        "mainEntity": [
+          {
+          "@type": "Question",
+          "name": "How does client-side video processing work without a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "QuickVideo Tool utilizes modern browser capabilities including WebAssembly (FFmpeg compiled to Wasm) and native HTML5 Canvas/MediaStream APIs. Your device's CPU and GPU execute the encoding instructions locally inside the browser sandbox."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my private videos uploaded or saved anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never. Not a single byte of your video, audio, or screen recording is transmitted over the network. Everything begins and ends in your local browser memory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compress a video specifically for WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Simply upload your video, select the 'WhatsApp Video (< 16 MB)' preset on the Compress tab, and click Compress. The engine optimizes bitrate and resolution to guarantee delivery within WhatsApp's file limit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the video cutter or screen recorder add any watermark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All tools are 100% watermark-free and completely free to use without any account registration or subscription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which video formats can I edit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "QuickVideo Tool supports standard formats including MP4, WebM, MOV, MKV, and AVI."
+          }
+        }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-active-tab="compress">
+
+  <!-- Site Header -->
+  <header class="navbar site-header">
+    <div class="nav-container header-inner">
+      <a href="index.html" class="brand" aria-label="QuickVideo Tool Homepage">
+        <div class="brand-icon">
+          <i data-lucide="video"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">QuickVideo<span class="accent">Tool</span></span>
+          <span class="brand-badge">⚡ 100% Client-Side</span>
+        </div>
+      </a>
+
+      <!-- Centered Navigation Menu -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-menu" id="navMenu">
+          <li class="mobile-nav-badges">
+            <span class="shield-badge" title="No videos are uploaded to any server">
+              <i data-lucide="shield-check"></i> 100% Private
+            </span>
+            <span class="latency-badge">
+              <i data-lucide="zap"></i> Instant Speed
+            </span>
+          </li>
+          <li><a href="compress-video.html" class="nav-link">Compress Video</a></li>
+          <li><a href="trim-cut-video.html" class="nav-link">Trim & Cut</a></li>
+          <li><a href="video-to-mp3.html" class="nav-link">Video to Audio</a></li>
+          <li><a href="video-to-gif.html" class="nav-link">Video to GIF</a></li>
+          <li><a href="screen-recorder.html" class="nav-link">Screen Recorder</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#faq" class="nav-link">FAQs</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right-action">
+        <div class="nav-badges">
+          <span class="shield-badge" title="No videos are uploaded to any server">
+            <i data-lucide="shield-check"></i> 100% Private
+          </span>
+          <span class="latency-badge">
+            <i data-lucide="zap"></i> Zero Latency
+          </span>
+        </div>
+        <button id="mobileMenuBtn" class="btn-mobile-menu" aria-label="Toggle Navigation Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+
+  <div class="page-layout-wrapper">
+    <main class="main-content">
+      <!-- Hero / Headline -->
+      <section class="hero-section" id="hero">
+        <h1 class="hero-title">Instant In-Browser Video Studio & Toolkit</h1>
+        <p class="hero-subtitle">
+          Lightning-fast MP4 compression, lossless cutting, audio extractor, GIF creator, and screen recording directly inside your browser.
+          <br><strong>100% Client-Side Engine • Zero Upload Latency • Complete Local Privacy • No Watermarks.</strong>
+        </p>
+      </section>
+
+      <!-- Main Workspace Section -->
+      <section class="workspace-section" id="workspaceSection">
+        <input type="file" id="fileInput" accept="video/mp4,video/webm,video/quicktime,video/x-matroska,video/avi" class="file-input" style="display: none;">
+        
+        <!-- Studio Grid: Left Control Panel + Right Live Interactive Preview -->
+        <div class="studio-grid">
+
+          <!-- Controls Column -->
+          <div class="control-panel">
+
+            <!-- Tool Navigation Tabs -->
+            <div class="tool-tabs" role="tablist">
+              <button class="tool-tab active" data-tab="compress" id="tabCompressBtn" title="Compress Video Size">
+                <i data-lucide="minimize-2"></i>
+                <div class="tab-label">
+                  <strong>1. Compress</strong>
+                  <span>Target MB & WhatsApp</span>
+                </div>
+              </button>
+              <button class="tool-tab" data-tab="trim" id="tabTrimBtn" title="Trim & Cut Video">
+                <i data-lucide="scissors"></i>
+                <div class="tab-label">
+                  <strong>2. Trim & Cut</strong>
+                  <span>Lossless Slicing</span>
+                </div>
+              </button>
+              <button class="tool-tab" data-tab="audio" id="tabAudioBtn" title="Extract Audio / Video to MP3">
+                <i data-lucide="music"></i>
+                <div class="tab-label">
+                  <strong>3. Video → Audio</strong>
+                  <span>MP3 & High-Res WAV</span>
+                </div>
+              </button>
+              <button class="tool-tab" data-tab="gif" id="tabGifBtn" title="Convert Video to GIF">
+                <i data-lucide="sparkles"></i>
+                <div class="tab-label">
+                  <strong>4. Video → GIF</strong>
+                  <span>High-FPS Animation</span>
+                </div>
+              </button>
+              <button class="tool-tab" data-tab="recorder" id="tabRecorderBtn" title="Online Screen Recorder">
+                <i data-lucide="screen-share"></i>
+                <div class="tab-label">
+                  <strong>5. Recorder</strong>
+                  <span>Screen + Audio</span>
+                </div>
+              </button>
+            </div> <!-- End of tool-tabs -->
+
+            <!-- Uploaded File Indicator Banner -->
+            <div class="uploaded-file-banner" id="uploadedFileBanner" style="display: none;">
+              <div class="uploaded-file-info">
+                <div class="uploaded-file-icon">
+                  <i data-lucide="check-circle-2"></i>
+                </div>
+                <div class="uploaded-file-text">
+                  <div class="uploaded-file-title">
+                    <span class="file-status-tag">Ready</span>
+                    <span class="file-name-text" id="uploadedFileNameDisplay">sample.mp4</span>
+                  </div>
+                  <div class="uploaded-file-meta" id="uploadedFileMetaDisplay">1920×1080 • -- MB • 00:00</div>
+                </div>
+              </div>
+              <button type="button" class="btn-change-file" id="bannerChangeFileBtn" title="Change or replace video">
+                <i data-lucide="refresh-cw"></i> Change
+              </button>
+            </div>
+
+            <!-- TAB 1: COMPRESS TOOL -->
+            <div class="tab-content active" id="tabContent-compress">
+              <div class="panel-card" id="tool-compressor">
+                <div class="card-heading-row">
+                  <h4 class="card-heading"><i data-lucide="sliders"></i> Video Compression Settings</h4>
+                  <button type="button" class="btn btn-primary btn-sm btn-upload-trigger" title="Upload Video">
+                    <i data-lucide="upload-cloud"></i> Select Video
+                  </button>
+                </div>
+                <p class="card-desc">Shrink video size for WhatsApp (16MB), Discord (25MB), or Email while keeping HD visual clarity.</p>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                  <label class="form-label" for="compressPreset">Compression Preset / Target Platform:</label>
+                  <select id="compressPreset" class="form-select">
+                    <option value="whatsapp" selected>WhatsApp Video (Compress to &lt; 16 MB)</option>
+                    <option value="discord">Discord Free (Compress to &lt; 25 MB)</option>
+                    <option value="email">Email Attachment (&lt; 20 MB)</option>
+                    <option value="high">High Quality (60-70% size, visually lossless)</option>
+                    <option value="medium">Balanced (40-50% size reduction)</option>
+                    <option value="extreme">Maximum Compression (Smallest file size)</option>
+                    <option value="custom">Custom Target File Size (MB)</option>
+                  </select>
+                </div>
+
+                <div class="form-group" id="customCompressGroup" style="display: none;">
+                  <label class="form-label" for="compressTargetMb">Exact Target Size (MB):</label>
+                  <input type="number" id="compressTargetMb" class="form-input" value="15" min="1" max="500" step="0.5">
+                  <div class="preset-chip-grid">
+                    <div class="preset-chip" data-target-mb="10">10 MB</div>
+                    <div class="preset-chip active" data-target-mb="15">15 MB</div>
+                    <div class="preset-chip" data-target-mb="24">24 MB</div>
+                    <div class="preset-chip" data-target-mb="50">50 MB</div>
+                    <div class="preset-chip" data-target-mb="100">100 MB</div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="compressResolution">Output Resolution:</label>
+                  <select id="compressResolution" class="form-select">
+                    <option value="auto" selected>Auto Match (Keep Original / Smart Downscale)</option>
+                    <option value="original">Keep Original Resolution</option>
+                    <option value="720p">HD 720p (Ideal for Mobile & Social)</option>
+                    <option value="480p">SD 480p (Fastest send, very small size)</option>
+                    <option value="360p">Low 360p (Minimal bandwidth)</option>
+                  </select>
+                </div>
+
+                <div class="action-btn-row" style="margin-top: 1.5rem;">
+                  <button type="button" class="btn btn-primary btn-block btn-lg" id="btnStartCompress">
+                    <i data-lucide="zap"></i> Compress Video Now
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: TRIM & CUT TOOL -->
+            <div class="tab-content" id="tabContent-trim" style="display: none;">
+              <div class="panel-card" id="tool-trimmer">
+                <div class="card-heading-row">
+                  <h4 class="card-heading"><i data-lucide="scissors"></i> Precision Video Cutter</h4>
+                  <button type="button" class="btn btn-primary btn-sm btn-upload-trigger" title="Upload Video">
+                    <i data-lucide="upload-cloud"></i> Select Video
+                  </button>
+                </div>
+                <p class="card-desc">Cut out unwanted scenes, remove intros/outros, or make clips with millisecond precision without watermark.</p>
+
+                <div class="range-slider-group" style="margin-top: 1.25rem;">
+                  <div class="range-labels">
+                    <span>Start Position: <strong id="trimStartTimeDisplay">00:00.0</strong></span>
+                    <button type="button" class="btn btn-sm btn-outline" id="btnSetStartCurrent" style="padding: 2px 8px; font-size: 0.75rem;">Set Current Frame</button>
+                  </div>
+                  <input type="range" id="trimSliderStart" class="form-range" min="0" max="100" step="0.1" value="0">
+                  <input type="text" id="trimStartTime" class="form-input form-input-sm" value="00:00.0" readonly style="margin-top: 4px;">
+                </div>
+
+                <div class="range-slider-group" style="margin-top: 1rem;">
+                  <div class="range-labels">
+                    <span>End Position: <strong id="trimEndTimeDisplay">00:00.0</strong></span>
+                    <button type="button" class="btn btn-sm btn-outline" id="btnSetEndCurrent" style="padding: 2px 8px; font-size: 0.75rem;">Set Current Frame</button>
+                  </div>
+                  <input type="range" id="trimSliderEnd" class="form-range" min="0" max="100" step="0.1" value="100">
+                  <input type="text" id="trimEndTime" class="form-input form-input-sm" value="00:00.0" readonly style="margin-top: 4px;">
+                </div>
+
+                <div class="alert alert-info" id="trimDurationDisplay" style="margin-top: 1rem; font-size: 0.85rem;">
+                  Cut Duration: 00:00.0
+                </div>
+
+                <div class="action-btn-row" style="margin-top: 1.5rem;">
+                  <button type="button" class="btn btn-primary btn-block btn-lg" id="btnStartTrim">
+                    <i data-lucide="check-check"></i> Trim & Save Clip
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: EXTRACT AUDIO TOOL -->
+            <div class="tab-content" id="tabContent-audio" style="display: none;">
+              <div class="panel-card" id="tool-audio">
+                <div class="card-heading-row">
+                  <h4 class="card-heading"><i data-lucide="music"></i> Extract Audio & MP3</h4>
+                  <button type="button" class="btn btn-primary btn-sm btn-upload-trigger" title="Upload Video">
+                    <i data-lucide="upload-cloud"></i> Select Video
+                  </button>
+                </div>
+                <p class="card-desc">Strip music, voiceovers, or podcasts from any MP4, MOV, or WebM video file with zero quality loss.</p>
+
+                <div class="form-group" style="margin-top: 1rem;">
+                  <label class="form-label" for="audioFormat">Output Audio Format:</label>
+                  <select id="audioFormat" class="form-select">
+                    <option value="wav" selected>High-Definition WAV (Lossless PCM 44.1kHz / 48kHz)</option>
+                    <option value="mp3">Standard MP3 Audio (Universal Compatibility)</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;">
+                  <label class="form-label" for="audioBitrate">Audio Sample Rate & Bitrate:</label>
+                  <select id="audioBitrate" class="form-select">
+                    <option value="320">320 kbps / 48 kHz (Studio Master Quality)</option>
+                    <option value="192" selected>192 kbps / 44.1 kHz (High Definition)</option>
+                    <option value="128">128 kbps (Standard Voice / Podcast)</option>
+                  </select>
+                </div>
+
+                <div class="audio-waveform-dummy" style="margin-top: 1.25rem;">
+                  <div class="wave-bar" style="animation-delay: 0.1s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.3s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.2s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.5s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.4s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.25s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.6s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.35s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.15s;"></div>
+                  <div class="wave-bar" style="animation-delay: 0.45s;"></div>
+                </div>
+
+                <div class="action-btn-row" style="margin-top: 1.5rem;">
+                  <button type="button" class="btn btn-primary btn-block btn-lg" id="btnStartExtractAudio">
+                    <i data-lucide="headphones"></i> Extract Audio Track
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 4: VIDEO TO GIF TOOL -->
+            <div class="tab-content" id="tabContent-gif" style="display: none;">
+              <div class="panel-card" id="tool-gif">
+                <div class="card-heading-row">
+                  <h4 class="card-heading"><i data-lucide="sparkles"></i> Video to GIF Animation</h4>
+                  <button type="button" class="btn btn-primary btn-sm btn-upload-trigger" title="Upload Video">
+                    <i data-lucide="upload-cloud"></i> Select Video
+                  </button>
+                </div>
+                <p class="card-desc">Convert highlights and funny video clips into lightweight, loopable GIFs for Twitter, WhatsApp, Discord, or Reddit.</p>
+
+                <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-top: 1rem;">
+                  <div class="form-group">
+                    <label class="form-label" for="gifStart">Start Time (sec):</label>
+                    <input type="number" id="gifStart" class="form-input" value="0" min="0" step="0.5">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="gifDuration">Duration (sec):</label>
+                    <input type="number" id="gifDuration" class="form-input" value="3" min="0.5" max="15" step="0.5">
+                  </div>
+                </div>
+
+                <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-top: 0.5rem;">
+                  <div class="form-group">
+                    <label class="form-label" for="gifWidth">Max Width (px):</label>
+                    <select id="gifWidth" class="form-select">
+                      <option value="360" selected>360px (Standard / Fast Load)</option>
+                      <option value="480">480px (Medium Quality)</option>
+                      <option value="600">600px (HD GIF)</option>
+                      <option value="240">240px (Small sticker)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="gifFps">Frame Rate (FPS):</label>
+                    <select id="gifFps" class="form-select">
+                      <option value="10" selected>10 FPS (Balanced Size)</option>
+                      <option value="15">15 FPS (Smooth Motion)</option>
+                      <option value="8">8 FPS (Minimal Size)</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="grid-column: span 2;">
+                    <label class="form-label" for="gifQuality">Color Palette Precision:</label>
+                    <select id="gifQuality" class="form-select">
+                      <option value="10" selected>Optimal (High Color Fidelity - 256 colors)</option>
+                      <option value="15">Fast (Balanced)</option>
+                      <option value="20">Draft (Smallest Size)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="action-btn-row" style="margin-top: 1.5rem;">
+                  <button type="button" class="btn btn-primary btn-block btn-lg" id="btnStartGif">
+                    <i data-lucide="image"></i> Generate High-Quality GIF
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 5: SCREEN RECORDER TOOL -->
+            <div class="tab-content" id="tabContent-recorder" style="display: none;">
+              <div class="panel-card" id="tool-recorder">
+                <div class="card-heading-row">
+                  <h4 class="card-heading"><i data-lucide="screen-share"></i> Screen & Audio Recorder</h4>
+                  <span class="badge badge-success">No Software Required</span>
+                </div>
+                <p class="card-desc">Capture your entire screen, browser window, or application tab with microphone voiceover and system sound. Free, no watermark, unlimited duration.</p>
+
+                <div class="recorder-live-box" id="recorderLiveBox" style="margin-top: 1rem;">
+                  <div class="recording-indicator" id="recordingBadge" style="display: none;">
+                    <i data-lucide="circle-dot"></i> Recording Live
+                  </div>
+                  <div class="recording-timer" id="recordingTimerDisplay">00:00</div>
+                  <video id="screenRecVideo" autoplay muted playsinline class="video-preview-player" style="display: none; width: 100%; height: 100%; object-fit: cover;"></video>
+                </div>
+
+                <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-top: 1.25rem;">
+                  <label class="checkbox-label" style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                    <input type="checkbox" id="recMicToggle" checked>
+                    <span>Record Microphone Voice</span>
+                  </label>
+                  <label class="checkbox-label" style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                    <input type="checkbox" id="recSystemAudioToggle" checked>
+                    <span>Record System Audio</span>
+                  </label>
+                </div>
+
+                <div class="action-btn-row" style="margin-top: 1.5rem; display: flex; gap: 8px;">
+                  <button type="button" class="btn btn-primary btn-block btn-lg" id="btnStartRecord">
+                    <i data-lucide="radio"></i> Start Screen Recording
+                  </button>
+                  <button type="button" class="btn btn-outline btn-lg" id="btnPauseRecord" style="display: none;">
+                    <i data-lucide="pause"></i> Pause
+                  </button>
+                  <button type="button" class="btn btn-danger btn-lg" id="btnStopRecord" style="display: none; background: #ef4444; color: white;">
+                    <i data-lucide="square"></i> Stop & Save
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Card -->
+            <div class="progress-card" id="progressCard" style="display: none;">
+              <div class="progress-header">
+                <span class="progress-title" id="progressTaskTitle"><i data-lucide="loader"></i> Processing Video...</span>
+                <span class="progress-percent" id="progressPercent">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill"></div>
+              </div>
+              <div class="progress-status-text" id="progressStatus">Starting client-side pipeline...</div>
+            </div>
+
+          </div> <!-- End of control-panel -->
+
+          <!-- Live Interactive Preview Column -->
+          <div class="preview-panel">
+            <div class="preview-header">
+              <h3 class="preview-title"><i data-lucide="monitor-play"></i> Video Studio Canvas</h3>
+              <div class="preview-meta-pill">
+                <span id="metaDuration">--:--</span> • <span id="metaDimensions">-- × --</span>
+              </div>
+            </div>
+
+            <div class="preview-stage checkerboard-bg">
+              <div class="video-preview-container" id="videoPreviewContainer">
+                <video id="mainVideoPlayer" controls playsinline class="video-preview-player" style="display: none;"></video>
+                <div class="empty-state" id="videoPreviewEmpty">
+                  <div class="empty-state-icon">
+                    <i data-lucide="film"></i>
+                  </div>
+                  <h3>Select or Drop a Video File Here</h3>
+                  <p>Supports MP4, WebM, MOV, MKV, AVI files up to 1GB+.<br>
+                     <strong>100% Client-Side</strong> — Your video is never uploaded to any cloud server.</p>
+                  <button type="button" class="btn btn-primary btn-upload-trigger" style="margin-top: 1rem;">
+                    <i data-lucide="folder-open"></i> Browse Video File
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="preview-stats-bar">
+              <div class="stat-box">
+                <span class="stat-label">Original Size</span>
+                <strong class="stat-value" id="metaOriginalSize">-- MB</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Privacy Status</span>
+                <strong class="stat-value text-success"><i data-lucide="shield-check"></i> 100% Local</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Processing Engine</span>
+                <strong class="stat-value text-accent">WebAssembly / MediaStream</strong>
+              </div>
+            </div>
+          </div> <!-- End of preview-panel -->
+
+        </div> <!-- End of studio-grid -->
+
+      </section>
+
+      <!-- Detailed SEO Content & Guides Section -->
+      
+      <section class="seo-content-section" id="features">
+        <div class="seo-card">
+          <h2 class="seo-card-title"><i data-lucide="sparkles"></i> 5 Dedicated Video Tools In One Lightning-Fast Interface</h2>
+          <p class="seo-card-intro">
+            QuickVideo Tool gives content creators, students, developers, and professionals complete control over video processing without installing heavy desktop editors or waiting in slow cloud upload queues. Everything runs client-side right on your computer or phone GPU.
+          </p>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="minimize-2"></i></div>
+              <h3 class="feature-title">Smart Video Compressor</h3>
+              <p class="feature-desc">Reduce video file size by up to 80% with presets for WhatsApp (under 16MB), Discord (under 25MB), and Email attachments while keeping sharp resolution.</p>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="scissors"></i></div>
+              <h3 class="feature-title">Lossless Video Trimmer</h3>
+              <p class="feature-desc">Cut out unwanted scenes or extract highlights with millisecond precision. Zero re-encoding loss, instant output, and zero watermarks.</p>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="music"></i></div>
+              <h3 class="feature-title">Video to MP3 & Audio</h3>
+              <p class="feature-desc">Extract high-fidelity audio tracks from video files using Web Audio API decoding. Export as studio-quality WAV or MP3 audio.</p>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="image"></i></div>
+              <h3 class="feature-title">High-FPS GIF Maker</h3>
+              <p class="feature-desc">Turn any video clip into a smooth animated GIF for social media, documentation, or memes. Customize start time, duration, and FPS.</p>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="screen-share"></i></div>
+              <h3 class="feature-title">Screen & Audio Recorder</h3>
+              <p class="feature-desc">Record full screen, application windows, or browser tabs with microphone voiceover and system sound. No software installation, no watermarks, unlimited recording.</p>
+            </div>
+
+            <div class="feature-item">
+              <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+              <h3 class="feature-title">100% Private & Serverless</h3>
+              <p class="feature-desc">Zero files leave your device. All rendering is executed through WebAssembly and HTML5 Canvas inside your browser sandbox.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="seo-card">
+          <h2 class="seo-card-title"><i data-lucide="cpu"></i> Why Client-Side Video Processing Is Superior</h2>
+          <div class="comparison-table-wrapper" style="overflow-x:auto;">
+            <table class="comparison-table" style="width:100%; border-collapse:collapse; margin-top:1rem;">
+              <thead>
+                <tr style="background:var(--bg-subtle); border-bottom:2px solid var(--border-color); text-align:left;">
+                  <th style="padding:12px;">Feature</th>
+                  <th style="padding:12px; color:var(--primary);">QuickVideo Tool (Client-Side)</th>
+                  <th style="padding:12px;">Traditional Cloud Converters</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid var(--border-color);">
+                  <td style="padding:12px; font-weight:600;">Data Privacy</td>
+                  <td style="padding:12px; color:#059669; font-weight:700;"><i data-lucide="check"></i> 100% Private (0 bytes uploaded)</td>
+                  <td style="padding:12px; color:#dc2626;"><i data-lucide="x"></i> Uploaded to third-party cloud servers</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border-color);">
+                  <td style="padding:12px; font-weight:600;">Upload Wait Time</td>
+                  <td style="padding:12px; color:#059669; font-weight:700;"><i data-lucide="check"></i> Zero Upload Latency (Instant processing)</td>
+                  <td style="padding:12px; color:#dc2626;"><i data-lucide="x"></i> Slow wait for 100MB - 500MB upload</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border-color);">
+                  <td style="padding:12px; font-weight:600;">Watermark Policy</td>
+                  <td style="padding:12px; color:#059669; font-weight:700;"><i data-lucide="check"></i> 100% Clean (No Watermark Ever)</td>
+                  <td style="padding:12px; color:#dc2626;"><i data-lucide="x"></i> Adds ugly branding unless paid</td>
+                </tr>
+                <tr style="border-bottom:1px solid var(--border-color);">
+                  <td style="padding:12px; font-weight:600;">File Size Limits</td>
+                  <td style="padding:12px; color:#059669; font-weight:700;"><i data-lucide="check"></i> Up to 1GB+ (Bounded only by device RAM)</td>
+                  <td style="padding:12px; color:#dc2626;"><i data-lucide="x"></i> Capped at 50MB - 100MB on free tiers</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- FAQ Section -->
+      
+      <!-- Sister Suite Cross-Promotion Banner (Passes Domain Authority & User Cross-Flow) -->
+      <div class="sister-site-banner">
+        <div class="sister-site-content">
+          <div class="sister-site-icon">
+            <i data-lucide="image"></i>
+          </div>
+          <div>
+            <div class="sister-site-title">Need to Resize or Compress Images & PDFs?</div>
+            <div class="sister-site-subtitle">Try our sister studio <strong>QuickImg Tool</strong> — 100% Client-Side 20KB/50KB image compressor, background changer & PDF maker.</div>
+          </div>
+        </div>
+        <a href="https://quickimgtool.com" target="_blank" rel="noopener" class="btn-sister-site">
+          <span>Open QuickImg Tool</span>
+          <i data-lucide="external-link"></i>
+        </a>
+      </div>
+
+      <section class="seo-content-section" id="faq">
+        <div class="seo-card">
+          <h2 class="seo-card-title"><i data-lucide="help-circle"></i> Frequently Asked Questions</h2>
+          <div class="faq-list">
+
+            <div class="faq-item">
+              <h3 class="faq-question">How does client-side video processing work without a server?</h3>
+              <p class="faq-answer">QuickVideo Tool utilizes modern browser capabilities including WebAssembly (FFmpeg compiled to Wasm) and native HTML5 Canvas/MediaStream APIs. Your device's CPU and GPU execute the encoding instructions locally inside the browser sandbox.</p>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-question">Are my private videos uploaded or saved anywhere?</h3>
+              <p class="faq-answer">Never. Not a single byte of your video, audio, or screen recording is transmitted over the network. Everything begins and ends in your local browser memory.</p>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-question">Can I compress a video specifically for WhatsApp?</h3>
+              <p class="faq-answer">Yes! Simply upload your video, select the 'WhatsApp Video (< 16 MB)' preset on the Compress tab, and click Compress. The engine optimizes bitrate and resolution to guarantee delivery within WhatsApp's file limit.</p>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-question">Does the video cutter or screen recorder add any watermark?</h3>
+              <p class="faq-answer">No. All tools are 100% watermark-free and completely free to use without any account registration or subscription.</p>
+            </div>
+            <div class="faq-item">
+              <h3 class="faq-question">Which video formats can I edit?</h3>
+              <p class="faq-answer">QuickVideo Tool supports standard formats including MP4, WebM, MOV, MKV, and AVI.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div> <!-- End page-layout-wrapper -->
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <div class="brand-text">
+            <span class="brand-title">QuickVideo<span class="accent">Tool</span></span>
+            <span class="brand-badge">⚡ 100% Client-Side Engine</span>
+          </div>
+          <p class="footer-desc">
+            The free, private, high-performance in-browser video studio. Compress MP4 videos for WhatsApp and Discord, trim clips without watermark, extract high-res audio tracks, create animated GIFs, and record screens with zero upload delay and 100% privacy guarantee.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Video Tools</h4>
+          <ul class="footer-links">
+            <li><a href="compress-video.html" class="footer-link">Compress Video Size</a></li>
+            <li><a href="trim-cut-video.html" class="footer-link">Trim & Cut Video</a></li>
+            <li><a href="video-to-mp3.html" class="footer-link">Video to Audio / MP3</a></li>
+            <li><a href="video-to-gif.html" class="footer-link">Video to GIF Converter</a></li>
+            <li><a href="screen-recorder.html" class="footer-link">Online Screen Recorder</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Help & Trust</h4>
+          <ul class="footer-links">
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+            <li><a href="privacy-policy.html" class="footer-link">Privacy Policy</a></li>
+            <li><a href="terms.html" class="footer-link">Terms of Service</a></li>
+            <li><a href="contact.html" class="footer-link">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Privacy & Security Guarantee:</strong> QuickVideo Tool processes all video files, audio streams, and screen recordings locally on your device using WebAssembly (FFmpeg Wasm) and HTML5 Media APIs. <strong>Your videos, audio recordings, and screen captures are never uploaded to any external server or saved in the cloud.</strong>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 <strong>QuickVideoTool</strong>. All rights reserved. Client-side video processing architecture.
+        </div>
+        <div>
+          <span>100% Private • Instant Browser Speed • Zero Server Latency</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Action Bar -->
+  <div class="mobile-sticky-action-bar" id="mobileActionBar" style="display: none;">
+    <div class="mobile-action-info">
+      <span class="mobile-out-label">Estimated Output:</span>
+      <span class="mobile-out-val" id="mobileEstSizeDisplay">-- MB</span>
+    </div>
+    <button class="btn btn-primary btn-sm mobile-proceed-btn" id="mobileProceedBtn">
+      <i data-lucide="eye"></i> Process Video
+    </button>
+  </div>
+
+  <!-- Output Preview & Download Modal -->
+  <div class="preview-modal-overlay" id="previewModal" style="display: none;">
+    <div class="preview-modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="preview-modal-header">
+        <div class="modal-title-wrap">
+          <i data-lucide="check-circle" class="modal-icon"></i>
+          <div>
+            <h3 id="modalTitle" class="modal-title">Output Preview & Verification</h3>
+            <p class="modal-subtitle">100% Client-Side Rendered • Review your file before saving</p>
+          </div>
+        </div>
+        <button type="button" class="btn-modal-close" id="modalCloseBtn" aria-label="Close Preview Modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="preview-modal-body">
+        <div class="modal-viewport checkerboard-bg" id="modalViewport">
+          <video id="modalVideoPreview" controls playsinline class="modal-preview-img" style="display: none; max-height: 380px; width: 100%; object-fit: contain;"></video>
+          <audio id="modalAudioPreview" controls class="modal-audio-preview" style="display: none; width: 100%; margin: 2rem 0;"></audio>
+          <img id="modalGifPreview" alt="Output GIF Preview" class="modal-preview-img" style="display: none; max-height: 380px; object-fit: contain;">
+        </div>
+
+        <div class="modal-meta-grid">
+          <div class="modal-meta-item">
+            <span class="meta-item-label">Output File</span>
+            <span class="meta-item-val" id="modalMetaFileName">--</span>
+          </div>
+          <div class="modal-meta-item">
+            <span class="meta-item-label">Dimensions</span>
+            <span class="meta-item-val" id="modalMetaDims">--</span>
+          </div>
+          <div class="modal-meta-item">
+            <span class="meta-item-label">File Size</span>
+            <span class="meta-item-val highlight" id="modalMetaSize">--</span>
+          </div>
+          <div class="modal-meta-item">
+            <span class="meta-item-label">Format</span>
+            <span class="meta-item-val" id="modalMetaFormat">--</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-modal-footer">
+        <button type="button" class="btn btn-outline" id="modalCancelBtn">
+          <i data-lucide="arrow-left"></i> Edit Settings
+        </button>
+        <button type="button" class="btn btn-success btn-lg btn-modal-download" id="modalDownloadBtn">
+          <i data-lucide="download"></i> Download File Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=2.0"></script>
+</body>
+</html>
+
