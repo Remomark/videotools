@@ -4591,3 +4591,62 @@ input[type="number"]::-webkit-inner-spin-button:hover {
   box-shadow: 0 0 0 3px var(--active-module-light, rgba(249, 115, 22, 0.2)) !important;
 }
 
+
+/* ========================================================================= */
+/* MOBILE STICKY BOTTOM ANCHOR AD UNIT (320x50)                              */
+/* Responsive, non-intrusive sticky anchor for mobile screens (<= 768px)     */
+/* ========================================================================= */
+.mobile-sticky-anchor {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  z-index: 9999;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-anchor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.mobile-sticky-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 320px;
+  height: 50px;
+  border: 1px dashed #cbd5e1;
+  background: #f8fafc;
+  border-radius: 4px;
+}
+
+.mobile-sticky-close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
