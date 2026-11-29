@@ -2488,48 +2488,7 @@ body[data-active-module="imgToPdf"] {
   }
 }
 
-/* Mobile Sticky Action Bar */
-.mobile-sticky-action-bar {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  .mobile-sticky-action-bar {
-    display: flex !important;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    z-index: 999;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border-color);
-    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
-    padding: 0.75rem 1rem;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .mobile-action-info {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .mobile-out-label {
-    font-size: 0.7rem;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-
-  .mobile-out-val {
-    font-size: 1.05rem;
-    font-weight: 900;
-    font-family: var(--font-mono);
-    color: var(--accent-green);
-  }
+/* Mobile Sticky Action Bar removed */
 
   .mobile-download-btn {
     flex: 1;
