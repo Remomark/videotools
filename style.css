@@ -3249,7 +3249,7 @@ body[data-active-module="imgToPdf"] {
 /* Fix viewport horizontal overflow on small mobile screens */
 html, body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 *, *::before, *::after {
