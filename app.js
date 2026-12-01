@@ -208,6 +208,26 @@
       content.style.display = match ? 'block' : 'none';
     });
 
+    // Sync top navigation active pill with selected module tab
+    const tabToHref = {
+      compress: 'compress-video.html',
+      trim: 'trim-cut-video.html',
+      audio: 'video-to-mp3.html',
+      gif: 'video-to-gif.html',
+      recorder: 'screen-recorder.html'
+    };
+    const activeHref = tabToHref[tabId];
+    if (activeHref) {
+      document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === activeHref) {
+          link.classList.add('active');
+        } else if (href && !href.startsWith('#')) {
+          link.classList.remove('active');
+        }
+      });
+    }
+
     // Recorder specific adjustments
     if (tabId === 'recorder') {
       if (el.videoPreviewContainer) el.videoPreviewContainer.style.display = 'none';

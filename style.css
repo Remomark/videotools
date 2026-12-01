@@ -174,24 +174,24 @@ body {
 }
 
 .nav-link[href="compress-video.html"].active {
-  color: #0284C7;
-  background: #E0F2FE;
+  color: #0284C7 !important;
+  background: #E0F2FE !important;
 }
 .nav-link[href="trim-cut-video.html"].active {
-  color: #EA580C;
-  background: #FFEDD5;
+  color: #EA580C !important;
+  background: #FFEDD5 !important;
 }
 .nav-link[href="video-to-mp3.html"].active {
-  color: #7C3AED;
-  background: #EDE9FE;
+  color: #7C3AED !important;
+  background: #EDE9FE !important;
 }
 .nav-link[href="video-to-gif.html"].active {
-  color: #059669;
-  background: #D1FAE5;
+  color: #059669 !important;
+  background: #D1FAE5 !important;
 }
 .nav-link[href="screen-recorder.html"].active {
-  color: #DC2626;
-  background: #FEE2E2;
+  color: #DC2626 !important;
+  background: #FEE2E2 !important;
 }
 .nav-link[href="#guidelines"].active {
   color: #0077C2;
