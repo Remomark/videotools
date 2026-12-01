@@ -173,23 +173,23 @@ body {
   background: var(--primary-light);
 }
 
-.nav-link[href="#tool-resizer"].active {
+.nav-link[href="compress-video.html"].active {
   color: #0284C7;
   background: #E0F2FE;
 }
-.nav-link[href="#tool-compressor"].active {
-  color: #059669;
-  background: #D1FAE5;
-}
-.nav-link[href="#tool-background"].active {
-  color: #7C3AED;
-  background: #EDE9FE;
-}
-.nav-link[href="#tool-pdf-to-img"].active {
+.nav-link[href="trim-cut-video.html"].active {
   color: #EA580C;
   background: #FFEDD5;
 }
-.nav-link[href="#tool-img-to-pdf"].active {
+.nav-link[href="video-to-mp3.html"].active {
+  color: #7C3AED;
+  background: #EDE9FE;
+}
+.nav-link[href="video-to-gif.html"].active {
+  color: #059669;
+  background: #D1FAE5;
+}
+.nav-link[href="screen-recorder.html"].active {
   color: #DC2626;
   background: #FEE2E2;
 }
@@ -3347,6 +3347,164 @@ html, body {
   font-size: 0.8rem;
   color: var(--text-muted);
   font-family: var(--font-mono);
+}
+
+/* Fix Empty State Card inside Video Preview Container */
+.video-preview-container {
+  height: auto;
+  min-height: 240px;
+}
+
+.video-preview-container .empty-state {
+  width: 100%;
+  min-height: 240px;
+  padding: 1.75rem 1.25rem;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #1e293b;
+}
+
+.video-preview-container .empty-state-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #e0f2fe;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.video-preview-container .empty-state h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.45rem;
+}
+
+.video-preview-container .empty-state p {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+  max-width: 360px;
+}
+
+/* Mobile View Alignment (Matches QuickImgTool) */
+@media (max-width: 768px) {
+  .hero-section {
+    display: none !important;
+  }
+
+  .main-content {
+    padding: 0.75rem 0.65rem 5rem !important;
+    max-width: 100vw !important;
+  }
+
+  .studio-grid {
+    gap: 0.85rem !important;
+  }
+
+  .control-panel,
+  .preview-panel,
+  .preview-card,
+  .card,
+  .editorial-content-block,
+  .faq-section {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  .preview-panel {
+    order: 0 !important; /* Show 5-tab control panel first on mobile, preview below */
+    margin-bottom: 0.5rem !important;
+  }
+
+  .control-panel,
+  .preview-panel {
+    padding: 0.75rem !important;
+  }
+
+  .tool-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0.25rem !important;
+    padding: 0.25rem !important;
+  }
+
+  .tool-tab {
+    padding: 0.5rem 0.15rem !important;
+    min-width: 0 !important;
+  }
+
+  .tab-label strong {
+    font-size: 0.68rem !important;
+    line-height: 1.15 !important;
+  }
+
+  .tab-label span {
+    display: none !important;
+  }
+
+  .canvas-viewport {
+    min-height: 220px !important;
+    max-height: none !important;
+    padding: 0.75rem !important;
+  }
+
+  .video-preview-container .empty-state {
+    min-height: 200px !important;
+    padding: 1.25rem 0.85rem !important;
+  }
+
+  .video-preview-container .empty-state h3 {
+    font-size: 0.95rem !important;
+  }
+
+  .video-preview-container .empty-state p {
+    font-size: 0.76rem !important;
+  }
+
+  .preview-header,
+  .preview-footer,
+  .card-body,
+  .card-header {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  .editorial-content-block {
+    padding: 1rem 0.85rem !important;
+    font-size: 0.84rem !important;
+  }
+
+  .editorial-content-block h2 {
+    font-size: 1.1rem !important;
+  }
+
+  .editorial-content-block h3 {
+    font-size: 0.95rem !important;
+  }
+
+  .guidelines-table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .guidelines-table th,
+  .guidelines-table td {
+    padding: 0.5rem 0.55rem !important;
+    font-size: 0.74rem !important;
+  }
 }
 
 .progress-card {

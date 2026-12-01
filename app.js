@@ -1291,9 +1291,27 @@
     // Mobile nav hamburger menu
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const navMenu = document.getElementById('navMenu');
-    if (mobileMenuBtn && navMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
+    const mainNav = navMenu ? navMenu.closest('.main-nav') : document.querySelector('.main-nav');
+    if (mobileMenuBtn && mainNav) {
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mainNav.classList.toggle('open');
+        if (navMenu) navMenu.classList.toggle('active');
+      });
+
+      // Close mobile menu when clicking a nav link or clicking outside
+      mainNav.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('open');
+          if (navMenu) navMenu.classList.remove('active');
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (mainNav.classList.contains('open') && !mainNav.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          mainNav.classList.remove('open');
+          if (navMenu) navMenu.classList.remove('active');
+        }
       });
     }
   }
@@ -1314,8 +1332,22 @@
     });
   }
 
+  function syncActiveNavLink() {
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    const targetHref = (path === 'index.html' || path === '') ? 'compress-video.html' : path;
+    document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === targetHref) {
+        link.classList.add('active');
+      } else if (href && !href.startsWith('#')) {
+        link.classList.remove('active');
+      }
+    });
+  }
+
   // --- Boot Initialization ---
   document.addEventListener('DOMContentLoaded', () => {
+    syncActiveNavLink();
     initIcons();
     initEvents();
     initAccordion();
