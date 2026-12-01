@@ -773,21 +773,28 @@ body[data-active-module="compress"] {
   --active-module-light: #ECFDF5;
 }
 
-body[data-active-module="bg"] {
-  --active-module-color: #8B5CF6; /* Violet Purple */
-  --active-module-hover: #7C3AED;
-  --active-module-shadow: rgba(139, 92, 246, 0.3);
-  --active-module-light: #F5F3FF;
-}
-
-body[data-active-module="pdfToImg"] {
+body[data-active-module="trim"] {
   --active-module-color: #F97316; /* Amber Orange */
   --active-module-hover: #EA580C;
   --active-module-shadow: rgba(249, 115, 22, 0.3);
   --active-module-light: #FFF7ED;
 }
 
-body[data-active-module="imgToPdf"] {
+body[data-active-module="audio"] {
+  --active-module-color: #8B5CF6; /* Violet Purple */
+  --active-module-hover: #7C3AED;
+  --active-module-shadow: rgba(139, 92, 246, 0.3);
+  --active-module-light: #F5F3FF;
+}
+
+body[data-active-module="gif"] {
+  --active-module-color: #A84877; /* Berry Rose */
+  --active-module-hover: #8E3762;
+  --active-module-shadow: rgba(168, 72, 119, 0.3);
+  --active-module-light: #FDF2F8;
+}
+
+body[data-active-module="recorder"] {
   --active-module-color: #EF4444; /* Rose Red */
   --active-module-hover: #DC2626;
   --active-module-shadow: rgba(239, 68, 68, 0.3);
