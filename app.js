@@ -255,6 +255,18 @@
         switchTab('compress');
       }
     }
+
+    // Apply page-specific preset defaults (for niche SEO landing pages)
+    const defaultPreset = document.body.getAttribute('data-default-preset');
+    if (defaultPreset && el.compressPreset) {
+      el.compressPreset.value = defaultPreset;
+      el.compressPreset.dispatchEvent(new Event('change'));
+    }
+    const defaultMb = document.body.getAttribute('data-default-mb');
+    const targetMbEl = document.getElementById('compressTargetMb');
+    if (defaultMb && targetMbEl) {
+      targetMbEl.value = defaultMb;
+    }
   }
 
   // --- File Loading & Metadata Extraction ---
