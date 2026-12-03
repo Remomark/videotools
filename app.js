@@ -219,10 +219,10 @@
     const activeHref = tabToHref[tabId];
     if (activeHref) {
       document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
-        const href = link.getAttribute('href');
+        const href = link.getAttribute('href') || '';
         if (href === activeHref) {
           link.classList.add('active');
-        } else if (href && !href.startsWith('#')) {
+        } else {
           link.classList.remove('active');
         }
       });
@@ -253,6 +253,12 @@
         switchTab(bodyActive);
       } else {
         switchTab('compress');
+      }
+      if (['guidelines', 'features', 'faq'].includes(hash)) {
+        document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
+          const href = link.getAttribute('href') || '';
+          link.classList.toggle('active', href.endsWith(`#${hash}`));
+        });
       }
     }
 
@@ -1367,13 +1373,29 @@
   function syncActiveNavLink() {
     const path = window.location.pathname.split('/').pop() || 'index.html';
     const targetHref = (path === 'index.html' || path === '') ? 'compress-video.html' : path;
+    const currentHash = window.location.hash;
+    const sectionHashes = ['#guidelines', '#features', '#faq'];
+
     document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
-      const href = link.getAttribute('href');
-      if (href === targetHref) {
+      const href = link.getAttribute('href') || '';
+      if (sectionHashes.includes(currentHash) && href.endsWith(currentHash)) {
         link.classList.add('active');
-      } else if (href && !href.startsWith('#')) {
+      } else if (!sectionHashes.includes(currentHash) && href === targetHref) {
+        link.classList.add('active');
+      } else {
         link.classList.remove('active');
       }
+    });
+
+    // Highlight section nav links (#guidelines, #features, #faq) when clicked
+    document.querySelectorAll('.nav-menu .nav-link[href*="#"]').forEach(link => {
+      link.addEventListener('click', () => {
+        const href = link.getAttribute('href') || '';
+        if (sectionHashes.some(h => href.endsWith(h))) {
+          document.querySelectorAll('.nav-menu .nav-link').forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
     });
   }
 

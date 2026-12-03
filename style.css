@@ -151,10 +151,10 @@ body {
 }
 
 .nav-link {
-  color: #1e293b;
+  color: #020617;
   text-decoration: none;
-  font-size: 1.08rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 800;
   padding: 0.5rem 0.8rem;
   border-radius: var(--radius-sm);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -163,47 +163,95 @@ body {
 }
 
 .nav-link:hover {
-  color: var(--active-module-color, var(--primary));
+  color: var(--active-module-hover, #020617);
   background: var(--active-module-light, var(--primary-light));
   transform: translateY(-1px);
 }
 
-.nav-link:hover, .nav-link.active {
-  color: var(--primary);
-  background: var(--primary-light);
+.nav-link.active {
+  color: #FFFFFF !important;
+  background: var(--active-module-color, var(--primary)) !important;
+  box-shadow: 0 3px 10px var(--active-module-shadow, rgba(0, 119, 194, 0.28));
 }
 
+.nav-link[href="compress-video.html"]:hover {
+  color: #059669;
+  background: #ECFDF5;
+}
 .nav-link[href="compress-video.html"].active {
-  color: #0284C7 !important;
-  background: #E0F2FE !important;
+  color: #FFFFFF !important;
+  background: #10B981 !important;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.32);
+}
+
+.nav-link[href="trim-cut-video.html"]:hover {
+  color: #EA580C;
+  background: #FFF7ED;
 }
 .nav-link[href="trim-cut-video.html"].active {
-  color: #EA580C !important;
-  background: #FFEDD5 !important;
+  color: #FFFFFF !important;
+  background: #F97316 !important;
+  box-shadow: 0 3px 10px rgba(249, 115, 22, 0.32);
+}
+
+.nav-link[href="video-to-mp3.html"]:hover {
+  color: #7C3AED;
+  background: #F5F3FF;
 }
 .nav-link[href="video-to-mp3.html"].active {
-  color: #7C3AED !important;
-  background: #EDE9FE !important;
+  color: #FFFFFF !important;
+  background: #8B5CF6 !important;
+  box-shadow: 0 3px 10px rgba(139, 92, 246, 0.32);
+}
+
+.nav-link[href="video-to-gif.html"]:hover {
+  color: #8E3762;
+  background: #FDF2F8;
 }
 .nav-link[href="video-to-gif.html"].active {
-  color: #059669 !important;
-  background: #D1FAE5 !important;
+  color: #FFFFFF !important;
+  background: #A84877 !important;
+  box-shadow: 0 3px 10px rgba(168, 72, 119, 0.32);
+}
+
+.nav-link[href="screen-recorder.html"]:hover {
+  color: #DC2626;
+  background: #FEF2F2;
 }
 .nav-link[href="screen-recorder.html"].active {
-  color: #DC2626 !important;
-  background: #FEE2E2 !important;
+  color: #FFFFFF !important;
+  background: #EF4444 !important;
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.32);
 }
-.nav-link[href="#guidelines"].active {
-  color: #0077C2;
-  background: #E0F2FE;
+
+.nav-link[href$="#guidelines"]:hover {
+  color: #1D4ED8;
+  background: #EFF6FF;
 }
-.nav-link[href="#features"].active {
-  color: #0077C2;
-  background: #E0F2FE;
+.nav-link[href$="#guidelines"].active {
+  color: #FFFFFF !important;
+  background: #2563EB !important;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
 }
-.nav-link[href="#faq"].active {
-  color: #0077C2;
-  background: #E0F2FE;
+
+.nav-link[href$="#features"]:hover {
+  color: #0F766E;
+  background: #F0FDFA;
+}
+.nav-link[href$="#features"].active {
+  color: #FFFFFF !important;
+  background: #0D9488 !important;
+  box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+}
+
+.nav-link[href$="#faq"]:hover {
+  color: #0F172A;
+  background: #F1F5F9;
+}
+.nav-link[href$="#faq"].active {
+  color: #FFFFFF !important;
+  background: #334155 !important;
+  box-shadow: 0 3px 10px rgba(51, 65, 85, 0.28);
 }
 
 .mobile-nav-badges {
