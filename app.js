@@ -210,16 +210,16 @@
 
     // Sync top navigation active pill with selected module tab
     const tabToHref = {
-      compress: 'compress-video.html',
-      trim: 'trim-cut-video.html',
-      audio: 'video-to-mp3.html',
-      gif: 'video-to-gif.html',
-      recorder: 'screen-recorder.html'
+      compress: 'compress-video',
+      trim: 'trim-cut-video',
+      audio: 'video-to-mp3',
+      gif: 'video-to-gif',
+      recorder: 'screen-recorder'
     };
     const activeHref = tabToHref[tabId];
     if (activeHref) {
       document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
-        const href = link.getAttribute('href') || '';
+        const href = (link.getAttribute('href') || '').replace(/\.html$/, '');
         if (href === activeHref) {
           link.classList.add('active');
         } else {
@@ -1371,13 +1371,13 @@
   }
 
   function syncActiveNavLink() {
-    const path = window.location.pathname.split('/').pop() || 'index.html';
-    const targetHref = (path === 'index.html' || path === '') ? 'compress-video.html' : path;
+    const path = (window.location.pathname.split('/').pop() || 'index').replace(/\.html$/, '');
+    const targetHref = (path === 'index' || path === '') ? 'compress-video' : path;
     const currentHash = window.location.hash;
     const sectionHashes = ['#guidelines', '#features', '#faq'];
 
     document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
-      const href = link.getAttribute('href') || '';
+      const href = (link.getAttribute('href') || '').replace(/\.html$/, '');
       if (sectionHashes.includes(currentHash) && href.endsWith(currentHash)) {
         link.classList.add('active');
       } else if (!sectionHashes.includes(currentHash) && href === targetHref) {

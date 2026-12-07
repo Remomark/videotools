@@ -2,7 +2,7 @@
   "name": "QuickVideoTool - Free In-Browser Video Studio",
   "short_name": "QuickVideoTool",
   "description": "Compress, trim, convert, and record videos locally in your browser with zero latency.",
-  "start_url": "/index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#0077C2",
