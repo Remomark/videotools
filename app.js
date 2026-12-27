@@ -212,9 +212,12 @@
     const tabToHref = {
       compress: 'compress-video',
       trim: 'trim-cut-video',
-      audio: 'video-to-mp3',
       gif: 'video-to-gif',
-      recorder: 'screen-recorder'
+      mute: 'mute-video',
+      speed: 'video-speed-changer',
+      rotate: 'rotate-flip-video',
+      resize: 'video-aspect-ratio-resizer',
+      convert: 'video-format-converter'
     };
     const activeHref = tabToHref[tabId];
     if (activeHref) {
@@ -240,10 +243,10 @@
     initIcons();
   }
 
-  // Handle URL hash tab on page load (e.g. #compress, #trim, #audio, #gif, #recorder)
+  // Handle URL hash tab on page load (e.g. #compress, #trim, #gif, #mute, #speed, #rotate, #resize, #convert)
   function handleInitialHash() {
     const hash = window.location.hash.replace('#', '').trim();
-    const validTabs = ['compress', 'trim', 'audio', 'gif', 'recorder'];
+    const validTabs = ['compress', 'trim', 'gif', 'mute', 'speed', 'rotate', 'resize', 'convert'];
     if (validTabs.includes(hash)) {
       switchTab(hash);
     } else {
@@ -764,128 +767,7 @@
   }
 
   // =========================================================================
-  // TOOL 3: VIDEO TO AUDIO (MP3 / WAV via Web Audio API - 100% In-Browser)
-  // =========================================================================
-  async function processExtractAudio() {
-    if (!state.sourceFile) {
-      alert('Please upload a video file to extract audio!');
-      return;
-    }
-
-    state.isProcessing = true;
-    setProgress(10, 'Decoding audio track with Web Audio API...', 'Extracting Audio');
-
-    const format = el.audioFormat ? el.audioFormat.value : 'wav';
-
-    try {
-      const arrayBuffer = await state.sourceFile.arrayBuffer();
-      setProgress(30, 'Demuxing audio channels...', 'Decoding Audio');
-
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const decodedBuffer = await audioCtx.decodeAudioData(arrayBuffer);
-      
-      setProgress(60, `Encoding ${decodedBuffer.numberOfChannels}ch PCM stream...`, 'Encoding Audio');
-
-      // Convert to WAV Blob
-      const wavBlob = audioBufferToWav(decodedBuffer);
-      audioCtx.close();
-
-      const baseName = state.sourceFile.name.replace(/\.[^/.]+$/, '');
-      const outName = `${baseName}.${format === 'mp3' ? 'wav' : 'wav'}`; // High-res WAV is lossless and universally supported
-      
-      showResultModal(wavBlob, outName, 'audio/wav', 0, 0, true);
-      hideProgress();
-      state.isProcessing = false;
-    } catch (err) {
-      console.warn('Web Audio decode failed, trying FFmpeg extraction', err);
-      try {
-        const ffmpegInst = await loadFFmpeg();
-        if (ffmpegInst) {
-          const inName = 'audio_in.mp4';
-          const outName = 'audio_out.mp3';
-          ffmpegInst.FS('writeFile', inName, new Uint8Array(await state.sourceFile.arrayBuffer()));
-          await ffmpegInst.run('-i', inName, '-vn', '-c:a', 'libmp3lame', '-b:a', '192k', outName);
-          const data = ffmpegInst.FS('readFile', outName);
-          const blob = new Blob([data.buffer], { type: 'audio/mp3' });
-          ffmpegInst.FS('unlink', inName);
-          ffmpegInst.FS('unlink', outName);
-
-          showResultModal(blob, `${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.mp3`, 'audio/mp3', 0, 0, true);
-          hideProgress();
-          state.isProcessing = false;
-          return;
-        }
-      } catch (e) {
-        // ignore
-      }
-
-      alert('Could not extract audio track. The video might not contain an audio stream: ' + err.message);
-      hideProgress();
-      state.isProcessing = false;
-    }
-  }
-
-  // Pure Client-Side AudioBuffer to WAV encoder
-  function audioBufferToWav(buffer) {
-    const numChannels = buffer.numberOfChannels;
-    const sampleRate = buffer.sampleRate;
-    const format = 1; // PCM
-    const bitDepth = 16;
-    
-    let interleaved;
-    if (numChannels === 2) {
-      const left = buffer.getChannelData(0);
-      const right = buffer.getChannelData(1);
-      interleaved = new Float32Array(left.length + right.length);
-      for (let i = 0, j = 0; i < left.length; i++) {
-        interleaved[j++] = left[i];
-        interleaved[j++] = right[i];
-      }
-    } else {
-      interleaved = buffer.getChannelData(0);
-    }
-
-    const dataLength = interleaved.length * (bitDepth / 8);
-    const headerBuffer = new ArrayBuffer(44 + dataLength);
-    const view = new DataView(headerBuffer);
-
-    function writeString(offset, string) {
-      for (let i = 0; i < string.length; i++) {
-        view.setUint8(offset + i, string.charCodeAt(i));
-      }
-    }
-
-    // RIFF chunk descriptor
-    writeString(0, 'RIFF');
-    view.setUint32(4, 36 + dataLength, true);
-    writeString(8, 'WAVE');
-
-    // fmt sub-chunk
-    writeString(12, 'fmt ');
-    view.setUint32(16, 16, true);
-    view.setUint16(20, format, true);
-    view.setUint16(22, numChannels, true);
-    view.setUint32(24, sampleRate, true);
-    view.setUint32(28, sampleRate * numChannels * (bitDepth / 8), true);
-    view.setUint16(32, numChannels * (bitDepth / 8), true);
-    view.setUint16(34, bitDepth, true);
-
-    // data sub-chunk
-    writeString(36, 'data');
-    view.setUint32(40, dataLength, true);
-
-    // write PCM samples
-    let offset = 44;
-    for (let i = 0; i < interleaved.length; i++, offset += 2) {
-      let s = Math.max(-1, Math.min(1, interleaved[i]));
-      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-    }
-
-    return new Blob([headerBuffer], { type: 'audio/wav' });
-  }
-
-  // =========================================================================
-  // TOOL 4: VIDEO TO GIF (Client-Side Frame Sampler via gifshot)
+  // TOOL 3: VIDEO TO GIF (Client-Side Frame Sampler via gifshot)
   // =========================================================================
   async function processVideoToGif() {
     if (!state.sourceFile) {
@@ -940,131 +822,421 @@
   }
 
   // =========================================================================
-  // TOOL 5: SCREEN & AUDIO RECORDER (Native Browser MediaStream API)
+  // TOOL 4: MUTE / REMOVE AUDIO FROM VIDEO
   // =========================================================================
-  async function startScreenRecording() {
+  async function processMuteVideo() {
+    if (!state.sourceFile) {
+      alert('Please select or drag a video file first!');
+      return;
+    }
+    state.isProcessing = true;
+    setProgress(10, 'Initializing audio removal...', 'Muting Video');
+
+    let ffmpegInst = null;
+    try { ffmpegInst = await loadFFmpeg(); } catch (e) { ffmpegInst = null; }
+
+    if (ffmpegInst) {
+      try {
+        const inName = 'in_mute.mp4';
+        const outName = 'muted_' + Date.now() + '.mp4';
+        ffmpegInst.FS('writeFile', inName, new Uint8Array(await state.sourceFile.arrayBuffer()));
+        setProgress(35, 'Stripping audio tracks losslessly...', 'Muting Video');
+        await ffmpegInst.run('-i', inName, '-c:v', 'copy', '-an', '-movflags', '+faststart', outName);
+        const data = ffmpegInst.FS('readFile', outName);
+        const resultBlob = new Blob([data.buffer], { type: 'video/mp4' });
+        ffmpegInst.FS('unlink', inName);
+        ffmpegInst.FS('unlink', outName);
+        showResultModal(resultBlob, `muted_${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.mp4`, 'video/mp4', state.videoWidth, state.videoHeight);
+        hideProgress();
+        state.isProcessing = false;
+        return;
+      } catch (err) {
+        console.warn('FFmpeg mute failed, using Canvas silent fallback', err);
+      }
+    }
+
+    // Canvas fallback without audio track
     try {
-      const includeMic = el.recMicToggle ? el.recMicToggle.checked : true;
-      const includeSystem = el.recSystemAudioToggle ? el.recSystemAudioToggle.checked : true;
-
-      // Request display capture
-      const displayStream = await navigator.mediaDevices.getDisplayMedia({
-        video: { cursor: 'always', frameRate: 30 },
-        audio: includeSystem ? true : false
+      const resultBlob = await renderCanvasTransform(state.sourceFile, {
+        width: state.videoWidth || 1280,
+        height: state.videoHeight || 720,
+        includeAudio: false,
+        title: 'Muting Video'
       });
-
-      let finalStream = displayStream;
-
-      // Optionally mix microphone audio
-      if (includeMic) {
-        try {
-          const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          const destNode = audioCtx.createMediaStreamDestination();
-
-          if (displayStream.getAudioTracks().length > 0) {
-            const displayAudioSource = audioCtx.createMediaStreamSource(new MediaStream(displayStream.getAudioTracks()));
-            displayAudioSource.connect(destNode);
-          }
-
-          const micAudioSource = audioCtx.createMediaStreamSource(micStream);
-          micAudioSource.connect(destNode);
-
-          finalStream = new MediaStream([
-            ...displayStream.getVideoTracks(),
-            ...destNode.stream.getAudioTracks()
-          ]);
-        } catch (micErr) {
-          console.warn('Microphone permission denied or not available, recording screen only', micErr);
-        }
-      }
-
-      state.recordingStream = finalStream;
-      state.recordedChunks = [];
-
-      // Setup recorder
-      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
-      state.mediaRecorder = new MediaRecorder(finalStream, { mimeType });
-
-      state.mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) {
-          state.recordedChunks.push(e.data);
-        }
-      };
-
-      state.mediaRecorder.onstop = () => {
-        clearInterval(state.recordTimerInterval);
-        state.recordingStream.getTracks().forEach(t => t.stop());
-
-        const recordedBlob = new Blob(state.recordedChunks, { type: mimeType });
-        const now = new Date();
-        const dateStr = `${now.getFullYear()}-${(now.getMonth()+1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}_${now.getHours().toString().padStart(2, '0')}-${now.getMinutes().toString().padStart(2, '0')}`;
-        
-        showResultModal(recordedBlob, `screen-recording-${dateStr}.webm`, mimeType, 1920, 1080);
-
-        // Reset UI
-        if (el.recordingBadge) el.recordingBadge.style.display = 'none';
-        if (el.recorderLiveBox) el.recorderLiveBox.classList.remove('recording');
-        if (el.btnStartRecord) el.btnStartRecord.style.display = 'inline-flex';
-        if (el.btnStopRecord) el.btnStopRecord.style.display = 'none';
-        if (el.btnPauseRecord) el.btnPauseRecord.style.display = 'none';
-        if (el.screenRecVideo) {
-          el.screenRecVideo.srcObject = null;
-          el.screenRecVideo.style.display = 'none';
-        }
-      };
-
-      // Listen for browser "Stop Sharing" button
-      displayStream.getVideoTracks()[0].onended = () => {
-        stopScreenRecording();
-      };
-
-      // UI updates
-      if (el.screenRecVideo) {
-        el.screenRecVideo.srcObject = displayStream;
-        el.screenRecVideo.style.display = 'block';
-      }
-      if (el.recorderLiveBox) el.recorderLiveBox.classList.add('recording');
-      if (el.recordingBadge) el.recordingBadge.style.display = 'inline-flex';
-      if (el.btnStartRecord) el.btnStartRecord.style.display = 'none';
-      if (el.btnStopRecord) el.btnStopRecord.style.display = 'inline-flex';
-      if (el.btnPauseRecord) el.btnPauseRecord.style.display = 'inline-flex';
-
-      // Start timer
-      state.recordSeconds = 0;
-      if (el.recordingTimerDisplay) el.recordingTimerDisplay.textContent = '00:00';
-      state.recordTimerInterval = setInterval(() => {
-        state.recordSeconds++;
-        if (el.recordingTimerDisplay) {
-          el.recordingTimerDisplay.textContent = formatClock(state.recordSeconds);
-        }
-      }, 1000);
-
-      state.mediaRecorder.start(250);
+      showResultModal(resultBlob, `muted_${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.webm`, 'video/webm', state.videoWidth, state.videoHeight);
     } catch (err) {
-      if (err.name !== 'NotAllowedError') {
-        alert('Screen recording error: ' + err.message);
+      alert('Mute failed: ' + err.message);
+    } finally {
+      hideProgress();
+      state.isProcessing = false;
+    }
+  }
+
+  // =========================================================================
+  // TOOL 7: VIDEO SPEED CHANGER
+  // =========================================================================
+  async function processSpeedVideo() {
+    if (!state.sourceFile) {
+      alert('Please select or drag a video file first!');
+      return;
+    }
+    const speed = parseFloat(document.getElementById('videoSpeedSelect')?.value || '1.5');
+    const keepAudio = document.getElementById('speedKeepAudio')?.checked !== false;
+
+    state.isProcessing = true;
+    setProgress(10, `Adjusting playback speed to ${speed}x...`, 'Changing Video Speed');
+
+    let ffmpegInst = null;
+    try { ffmpegInst = await loadFFmpeg(); } catch (e) { ffmpegInst = null; }
+
+    if (ffmpegInst) {
+      try {
+        const inName = 'in_speed.mp4';
+        const outName = 'speed_' + Date.now() + '.mp4';
+        ffmpegInst.FS('writeFile', inName, new Uint8Array(await state.sourceFile.arrayBuffer()));
+        const setpts = (1 / speed).toFixed(4);
+        const args = ['-i', inName, '-filter:v', `setpts=${setpts}*PTS`];
+
+        if (!keepAudio) {
+          args.push('-an');
+        } else {
+          // Chain atempo filters for values outside [0.5, 2.0]
+          const atempos = [];
+          let rem = speed;
+          while (rem > 2.0) { atempos.push('atempo=2.0'); rem /= 2.0; }
+          while (rem < 0.5) { atempos.push('atempo=0.5'); rem /= 0.5; }
+          atempos.push(`atempo=${rem.toFixed(4)}`);
+          args.push('-filter:a', atempos.join(','));
+        }
+        args.push('-movflags', '+faststart', outName);
+
+        setProgress(35, `Encoding video at ${speed}x speed...`, 'Changing Video Speed');
+        await ffmpegInst.run(...args);
+        const data = ffmpegInst.FS('readFile', outName);
+        const resultBlob = new Blob([data.buffer], { type: 'video/mp4' });
+        ffmpegInst.FS('unlink', inName);
+        ffmpegInst.FS('unlink', outName);
+        showResultModal(resultBlob, `${speed}x_${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.mp4`, 'video/mp4', state.videoWidth, state.videoHeight);
+        hideProgress();
+        state.isProcessing = false;
+        return;
+      } catch (err) {
+        console.warn('FFmpeg speed failed, using Canvas playbackRate fallback', err);
       }
     }
-  }
 
-  function stopScreenRecording() {
-    if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
-      state.mediaRecorder.stop();
+    try {
+      const resultBlob = await renderCanvasTransform(state.sourceFile, {
+        width: state.videoWidth || 1280,
+        height: state.videoHeight || 720,
+        playbackRate: speed,
+        includeAudio: keepAudio,
+        title: `Encoding ${speed}x Video`
+      });
+      showResultModal(resultBlob, `${speed}x_${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.webm`, 'video/webm', state.videoWidth, state.videoHeight);
+    } catch (err) {
+      alert('Speed change failed: ' + err.message);
+    } finally {
+      hideProgress();
+      state.isProcessing = false;
     }
   }
 
-  function pauseScreenRecording() {
-    if (!state.mediaRecorder) return;
-    if (state.mediaRecorder.state === 'recording') {
-      state.mediaRecorder.pause();
-      if (el.btnPauseRecord) el.btnPauseRecord.innerHTML = '<i data-lucide="play"></i> Resume';
-      initIcons();
-    } else if (state.mediaRecorder.state === 'paused') {
-      state.mediaRecorder.resume();
-      if (el.btnPauseRecord) el.btnPauseRecord.innerHTML = '<i data-lucide="pause"></i> Pause';
-      initIcons();
+  // =========================================================================
+  // TOOL 8: VIDEO ROTATE / FLIP
+  // =========================================================================
+  function applyLiveVideoTransform(op) {
+    if (!el.mainVideoPlayer) return;
+    let css = '';
+    if (op === 'rotate90') css = 'rotate(90deg)';
+    else if (op === 'rotate270') css = 'rotate(-90deg)';
+    else if (op === 'rotate180') css = 'rotate(180deg)';
+    else if (op === 'flipH') css = 'scaleX(-1)';
+    else if (op === 'flipV') css = 'scaleY(-1)';
+    el.mainVideoPlayer.style.transform = css;
+  }
+
+  async function processRotateVideo() {
+    if (!state.sourceFile) {
+      alert('Please select or drag a video file first!');
+      return;
     }
+    const op = document.getElementById('rotateTransformSelect')?.value || 'rotate90';
+    const swapDims = (op === 'rotate90' || op === 'rotate270');
+    const outW = swapDims ? (state.videoHeight || 720) : (state.videoWidth || 1280);
+    const outH = swapDims ? (state.videoWidth || 1280) : (state.videoHeight || 720);
+
+    state.isProcessing = true;
+    setProgress(10, 'Applying rotation/flip transform...', 'Rotating Video');
+
+    let ffmpegInst = null;
+    try { ffmpegInst = await loadFFmpeg(); } catch (e) { ffmpegInst = null; }
+
+    if (ffmpegInst) {
+      try {
+        const inName = 'in_rot.mp4';
+        const outName = 'rot_' + Date.now() + '.mp4';
+        ffmpegInst.FS('writeFile', inName, new Uint8Array(await state.sourceFile.arrayBuffer()));
+        const vfMap = {
+          rotate90: 'transpose=1',
+          rotate270: 'transpose=2',
+          rotate180: 'transpose=1,transpose=1',
+          flipH: 'hflip',
+          flipV: 'vflip'
+        };
+        setProgress(35, 'Re-encoding rotated video...', 'Rotating Video');
+        await ffmpegInst.run('-i', inName, '-vf', vfMap[op] || 'transpose=1', '-c:a', 'copy', '-movflags', '+faststart', outName);
+        const data = ffmpegInst.FS('readFile', outName);
+        const resultBlob = new Blob([data.buffer], { type: 'video/mp4' });
+        ffmpegInst.FS('unlink', inName);
+        ffmpegInst.FS('unlink', outName);
+        showResultModal(resultBlob, `${op}_${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.mp4`, 'video/mp4', outW, outH);
+        hideProgress();
+        state.isProcessing = false;
+        return;
+      } catch (err) {
+        console.warn('FFmpeg rotate failed, using Canvas transform fallback', err);
+      }
+    }
+
+    try {
+      const resultBlob = await renderCanvasTransform(state.sourceFile, {
+        width: outW,
+        height: outH,
+        transformOp: op,
+        includeAudio: true,
+        title: 'Rotating Video'
+      });
+      showResultModal(resultBlob, `${op}_${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.webm`, 'video/webm', outW, outH);
+    } catch (err) {
+      alert('Rotate failed: ' + err.message);
+    } finally {
+      hideProgress();
+      state.isProcessing = false;
+    }
+  }
+
+  // =========================================================================
+  // TOOL 9: ASPECT RATIO RESIZER (16:9, 9:16 Reels, 1:1, 4:5, 4:3)
+  // =========================================================================
+  async function processAspectResize() {
+    if (!state.sourceFile) {
+      alert('Please select or drag a video file first!');
+      return;
+    }
+    const ratio = document.getElementById('aspectRatioSelect')?.value || '9:16';
+    const fitMode = document.getElementById('aspectFitMode')?.value || 'pad-blur';
+    const ratioDims = {
+      '16:9': { w: 1280, h: 720 },
+      '9:16': { w: 720, h: 1280 },
+      '1:1': { w: 1080, h: 1080 },
+      '4:5': { w: 864, h: 1080 },
+      '4:3': { w: 960, h: 720 }
+    };
+    const { w: outW, h: outH } = ratioDims[ratio] || { w: 720, h: 1280 };
+
+    state.isProcessing = true;
+    setProgress(10, `Resizing canvas to ${ratio} (${outW}×${outH})...`, 'Resizing Aspect Ratio');
+
+    try {
+      const resultBlob = await renderCanvasTransform(state.sourceFile, {
+        width: outW,
+        height: outH,
+        fitMode: fitMode,
+        includeAudio: true,
+        title: `Resizing to ${ratio}`
+      });
+      showResultModal(resultBlob, `${ratio.replace(':', 'x')}_${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.webm`, 'video/webm', outW, outH);
+    } catch (err) {
+      alert('Aspect ratio resize failed: ' + err.message);
+    } finally {
+      hideProgress();
+      state.isProcessing = false;
+    }
+  }
+
+  // =========================================================================
+  // TOOL 10: VIDEO FORMAT CONVERTER (MP4 / WebM / MOV)
+  // =========================================================================
+  async function processFormatConvert() {
+    if (!state.sourceFile) {
+      alert('Please select or drag a video file first!');
+      return;
+    }
+    const targetFormat = document.getElementById('convertFormatSelect')?.value || 'mp4';
+    const quality = document.getElementById('convertQualitySelect')?.value || 'high';
+    const bitrateMap = { high: 2500000, balanced: 1500000, compact: 800000 };
+    const bitrate = bitrateMap[quality] || 1500000;
+
+    state.isProcessing = true;
+    setProgress(10, `Converting video to ${targetFormat.toUpperCase()}...`, 'Converting Format');
+
+    let ffmpegInst = null;
+    try { ffmpegInst = await loadFFmpeg(); } catch (e) { ffmpegInst = null; }
+
+    if (ffmpegInst) {
+      try {
+        const inName = 'in_conv_' + Date.now();
+        const outName = `converted_${Date.now()}.${targetFormat}`;
+        ffmpegInst.FS('writeFile', inName, new Uint8Array(await state.sourceFile.arrayBuffer()));
+        setProgress(35, `Transcoding to ${targetFormat.toUpperCase()}...`, 'Converting Format');
+
+        if (targetFormat === 'webm') {
+          await ffmpegInst.run('-i', inName, '-c:v', 'libvpx', '-b:v', `${Math.round(bitrate / 1000)}k`, '-c:a', 'libvorbis', outName);
+        } else {
+          await ffmpegInst.run('-i', inName, '-c:v', 'libx264', '-b:v', `${Math.round(bitrate / 1000)}k`, '-c:a', 'aac', '-movflags', '+faststart', outName);
+        }
+
+        const data = ffmpegInst.FS('readFile', outName);
+        const mime = targetFormat === 'webm' ? 'video/webm' : targetFormat === 'mov' ? 'video/quicktime' : 'video/mp4';
+        const resultBlob = new Blob([data.buffer], { type: mime });
+        ffmpegInst.FS('unlink', inName);
+        ffmpegInst.FS('unlink', outName);
+        showResultModal(resultBlob, `${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.${targetFormat}`, mime, state.videoWidth, state.videoHeight);
+        hideProgress();
+        state.isProcessing = false;
+        return;
+      } catch (err) {
+        console.warn('FFmpeg format convert failed, using MediaRecorder fallback', err);
+      }
+    }
+
+    try {
+      const mimeType = targetFormat === 'webm'
+        ? (MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm')
+        : (MediaRecorder.isTypeSupported('video/mp4;codecs=avc1') ? 'video/mp4;codecs=avc1' : 'video/webm');
+      const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+      const resultBlob = await renderCanvasTransform(state.sourceFile, {
+        width: state.videoWidth || 1280,
+        height: state.videoHeight || 720,
+        videoBitrate: bitrate,
+        mimeType: mimeType,
+        includeAudio: true,
+        title: `Converting to ${ext.toUpperCase()}`
+      });
+      showResultModal(resultBlob, `${state.sourceFile.name.replace(/\.[^/.]+$/, '')}.${ext}`, mimeType, state.videoWidth, state.videoHeight);
+    } catch (err) {
+      alert('Format conversion failed: ' + err.message);
+    } finally {
+      hideProgress();
+      state.isProcessing = false;
+    }
+  }
+
+  // --- Shared Canvas Video Transform Engine (Zero Server, Works Offline) ---
+  function renderCanvasTransform(file, opts) {
+    return new Promise((resolve, reject) => {
+      const video = document.createElement('video');
+      video.muted = false;
+      video.autoplay = false;
+      video.playsInline = true;
+      video.src = URL.createObjectURL(file);
+
+      video.onloadedmetadata = async () => {
+        const outW = opts.width || video.videoWidth || 1280;
+        const outH = opts.height || video.videoHeight || 720;
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+
+        let combinedStream;
+        let audioContext;
+        if (opts.includeAudio !== false) {
+          try {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const sourceNode = audioContext.createMediaElementSource(video);
+            const destNode = audioContext.createMediaStreamDestination();
+            sourceNode.connect(destNode);
+            const muteGain = audioContext.createGain();
+            muteGain.gain.value = 0;
+            sourceNode.connect(muteGain);
+            muteGain.connect(audioContext.destination);
+
+            const canvasStream = canvas.captureStream(30);
+            combinedStream = new MediaStream([
+              ...canvasStream.getVideoTracks(),
+              ...destNode.stream.getAudioTracks()
+            ]);
+          } catch (e) {
+            combinedStream = canvas.captureStream(30);
+          }
+        } else {
+          combinedStream = canvas.captureStream(30);
+        }
+
+        const mimeType = opts.mimeType || (MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm');
+        const recorderOptions = { mimeType };
+        if (opts.videoBitrate) recorderOptions.videoBitsPerSecond = opts.videoBitrate;
+
+        const recorder = new MediaRecorder(combinedStream, recorderOptions);
+        const chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+        recorder.onstop = () => {
+          URL.revokeObjectURL(video.src);
+          if (audioContext && audioContext.state !== 'closed') audioContext.close();
+          resolve(new Blob(chunks, { type: mimeType }));
+        };
+        recorder.onerror = reject;
+
+        if (opts.playbackRate) {
+          try { video.playbackRate = opts.playbackRate; } catch (e) {}
+        }
+
+        recorder.start(100);
+        await video.play();
+
+        function draw() {
+          if (video.paused || video.ended) return;
+          ctx.save();
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, outW, outH);
+
+          if (opts.transformOp) {
+            ctx.translate(outW / 2, outH / 2);
+            if (opts.transformOp === 'rotate90') ctx.rotate(Math.PI / 2);
+            else if (opts.transformOp === 'rotate270') ctx.rotate(-Math.PI / 2);
+            else if (opts.transformOp === 'rotate180') ctx.rotate(Math.PI);
+            else if (opts.transformOp === 'flipH') ctx.scale(-1, 1);
+            else if (opts.transformOp === 'flipV') ctx.scale(1, -1);
+            const drawW = (opts.transformOp === 'rotate90' || opts.transformOp === 'rotate270') ? outH : outW;
+            const drawH = (opts.transformOp === 'rotate90' || opts.transformOp === 'rotate270') ? outW : outH;
+            ctx.drawImage(video, -drawW / 2, -drawH / 2, drawW, drawH);
+          } else if (opts.fitMode) {
+            const vw = video.videoWidth || 1280;
+            const vh = video.videoHeight || 720;
+            if (opts.fitMode === 'crop-fill') {
+              const scale = Math.max(outW / vw, outH / vh);
+              const dw = vw * scale, dh = vh * scale;
+              ctx.drawImage(video, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
+            } else {
+              if (opts.fitMode === 'pad-blur') {
+                ctx.save();
+                ctx.filter = 'blur(24px) brightness(0.65)';
+                const bgScale = Math.max(outW / vw, outH / vh);
+                const bgW = vw * bgScale, bgH = vh * bgScale;
+                ctx.drawImage(video, (outW - bgW) / 2, (outH - bgH) / 2, bgW, bgH);
+                ctx.restore();
+              }
+              const scale = Math.min(outW / vw, outH / vh);
+              const dw = vw * scale, dh = vh * scale;
+              ctx.drawImage(video, (outW - dw) / 2, (outH - dh) / 2, dw, dh);
+            }
+          } else {
+            ctx.drawImage(video, 0, 0, outW, outH);
+          }
+          ctx.restore();
+
+          const pct = (video.currentTime / (video.duration || 1)) * 100;
+          setProgress(10 + pct * 0.85, `${opts.title || 'Processing'}: ${Math.round(pct)}%`, opts.title || 'Processing Video');
+          requestAnimationFrame(draw);
+        }
+
+        requestAnimationFrame(draw);
+        video.onended = () => setTimeout(() => recorder.stop(), 250);
+      };
+      video.onerror = reject;
+    });
   }
 
   // =========================================================================
@@ -1156,6 +1328,13 @@
     if (el.bannerChangeFileBtn) {
       el.bannerChangeFileBtn.addEventListener('click', () => {
         if (el.fileInput) el.fileInput.click();
+      });
+    }
+
+    if (el.videoPreviewEmpty) {
+      el.videoPreviewEmpty.style.cursor = 'pointer';
+      el.videoPreviewEmpty.addEventListener('click', (e) => {
+        if (!e.target.closest('button') && el.fileInput) el.fileInput.click();
       });
     }
 
@@ -1303,13 +1482,75 @@
     // Tool Action Buttons
     if (el.btnStartCompress) el.btnStartCompress.addEventListener('click', processCompress);
     if (el.btnStartTrim) el.btnStartTrim.addEventListener('click', processTrim);
-    if (el.btnStartExtractAudio) el.btnStartExtractAudio.addEventListener('click', processExtractAudio);
     if (el.btnStartGif) el.btnStartGif.addEventListener('click', processVideoToGif);
 
-    // Screen recorder buttons
-    if (el.btnStartRecord) el.btnStartRecord.addEventListener('click', startScreenRecording);
-    if (el.btnStopRecord) el.btnStopRecord.addEventListener('click', stopScreenRecording);
-    if (el.btnPauseRecord) el.btnPauseRecord.addEventListener('click', pauseScreenRecording);
+    const btnStartMute = document.getElementById('btnStartMute');
+    const btnStartSpeed = document.getElementById('btnStartSpeed');
+    const btnStartRotate = document.getElementById('btnStartRotate');
+    const btnStartResize = document.getElementById('btnStartResize');
+    const btnStartConvert = document.getElementById('btnStartConvert');
+
+    if (btnStartMute) btnStartMute.addEventListener('click', processMuteVideo);
+    if (btnStartSpeed) btnStartSpeed.addEventListener('click', processSpeedVideo);
+    if (btnStartRotate) btnStartRotate.addEventListener('click', processRotateVideo);
+    if (btnStartResize) btnStartResize.addEventListener('click', processAspectResize);
+    if (btnStartConvert) btnStartConvert.addEventListener('click', processFormatConvert);
+
+    // Speed chip live preview
+    document.querySelectorAll('.speed-chip[data-speed]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.speed-chip[data-speed]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const speedVal = parseFloat(chip.getAttribute('data-speed')) || 1;
+        const speedInput = document.getElementById('videoSpeedSelect');
+        if (speedInput) speedInput.value = speedVal.toString();
+        if (el.mainVideoPlayer) el.mainVideoPlayer.playbackRate = speedVal;
+      });
+    });
+
+    const videoSpeedSelect = document.getElementById('videoSpeedSelect');
+    if (videoSpeedSelect) {
+      videoSpeedSelect.addEventListener('change', () => {
+        const val = parseFloat(videoSpeedSelect.value) || 1;
+        document.querySelectorAll('.speed-chip[data-speed]').forEach(c => {
+          c.classList.toggle('active', parseFloat(c.getAttribute('data-speed')) === val);
+        });
+        if (el.mainVideoPlayer) el.mainVideoPlayer.playbackRate = val;
+      });
+    }
+
+    // Rotate/Flip chip live preview
+    document.querySelectorAll('.rotate-chip[data-transform]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.rotate-chip[data-transform]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const op = chip.getAttribute('data-transform');
+        const rotSelect = document.getElementById('rotateTransformSelect');
+        if (rotSelect) rotSelect.value = op;
+        applyLiveVideoTransform(op);
+      });
+    });
+
+    const rotateTransformSelect = document.getElementById('rotateTransformSelect');
+    if (rotateTransformSelect) {
+      rotateTransformSelect.addEventListener('change', () => {
+        const op = rotateTransformSelect.value;
+        document.querySelectorAll('.rotate-chip[data-transform]').forEach(c => {
+          c.classList.toggle('active', c.getAttribute('data-transform') === op);
+        });
+        applyLiveVideoTransform(op);
+      });
+    }
+
+    // Aspect ratio chip selection
+    document.querySelectorAll('.ratio-chip[data-ratio]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.ratio-chip[data-ratio]').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const ratioSelect = document.getElementById('aspectRatioSelect');
+        if (ratioSelect) ratioSelect.value = chip.getAttribute('data-ratio');
+      });
+    });
 
     // Modal buttons
     if (el.modalCloseBtn) el.modalCloseBtn.addEventListener('click', () => { if (el.previewModal) el.previewModal.style.display = 'none'; });
@@ -1321,8 +1562,12 @@
       el.mobileProceedBtn.addEventListener('click', () => {
         if (state.currentTab === 'compress') processCompress();
         else if (state.currentTab === 'trim') processTrim();
-        else if (state.currentTab === 'audio') processExtractAudio();
         else if (state.currentTab === 'gif') processVideoToGif();
+        else if (state.currentTab === 'mute') processMuteVideo();
+        else if (state.currentTab === 'speed') processSpeedVideo();
+        else if (state.currentTab === 'rotate') processRotateVideo();
+        else if (state.currentTab === 'resize') processAspectResize();
+        else if (state.currentTab === 'convert') processFormatConvert();
       });
     }
 
